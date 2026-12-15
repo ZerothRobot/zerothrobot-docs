@@ -4,7 +4,7 @@
 
 | 产品 | 入口 | 内容范围 |
 | :--- | :--- | :--- |
-| M1 | [M1](m1/index.md) | 产品概览、版本兼容、快速开始、操作、维护和排障 |
+| M1_EDU | [M1_EDU 行走策略教程](m1_edu/index.md) | mjlab 训练、仿真回放、策略打包与真机部署 |
 | Bridge | [Bridge](bridge/index.md) | 产品概览、版本兼容、快速开始、操作、维护和排障 |
 | Roborigo | [Roborigo](roborigo/index.md) | 产品概览、版本兼容、快速开始、操作、维护和排障 |
 | Joyin Arm | [Joyin Arm](joyin-arm/index.md) | 产品概览，以及机械臂部门现有教程 |

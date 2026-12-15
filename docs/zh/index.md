@@ -6,7 +6,7 @@
 
 | 产品 | 文档入口 | 文档状态 |
 | :--- | :--- | :--- |
-| M1 | [M1 产品文档](products/m1/index.md) | 框架已建立，产品资料待补充 |
+| M1_EDU | [M1_EDU 行走策略教程](products/m1_edu/index.md) | mjlab 训练、仿真回放、策略打包与真机部署 |
 | Bridge | [Bridge 产品文档](products/bridge/index.md) | 框架已建立，产品资料待补充 |
 | Roborigo | [Roborigo 产品文档](products/roborigo/index.md) | 框架已建立，产品资料待补充 |
 | Joyin Arm | [Joyin Arm 产品文档](products/joyin-arm/index.md) | 已收录机械臂教程 |

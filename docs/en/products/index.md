@@ -4,7 +4,7 @@ Product documentation is maintained in sections by model. After entering a speci
 
 | Product | Entry | Content scope |
 | :--- | :--- | :--- |
-| M1 | [M1](m1/index.md) | Product overview, version compatibility, quick start, operation, maintenance, and troubleshooting |
+| M1_EDU | [M1_EDU walking policy tutorial](m1_edu/index.md) | mjlab training, simulation playback, policy packaging, and hardware deployment |
 | Bridge | [Bridge](bridge/index.md) | Product overview, version compatibility, quick start, operation, maintenance, and troubleshooting |
 | Roborigo | [Roborigo](roborigo/index.md) | Product overview, version compatibility, quick start, operation, maintenance, and troubleshooting |
 | Joyin Arm | [Joyin Arm](joyin-arm/index.md) | Product overview, plus the existing tutorials from the robotic arm department |

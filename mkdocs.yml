@@ -75,6 +75,9 @@ plugins:
             产品总览: Product Overview
             产品文档: Product Documentation
             产品概览: Product Overview
+            训练与回放: Training and Playback
+            策略准备与打包: Policy Preparation and Packaging
+            真机部署: Hardware Deployment
             机械臂教程: Robotic Arm Tutorial
             教程首页: Tutorial Home
             使用篇: Usage
@@ -139,8 +142,11 @@ nav:
   - 文档首页: index.md
   - 产品文档:
       - products/index.md
-      - M1:
-          - products/m1/index.md
+      - M1_EDU:
+          - products/m1_edu/index.md
+          - 训练与回放: products/m1_edu/training.md
+          - 策略准备与打包: products/m1_edu/policy.md
+          - 真机部署: products/m1_edu/deployment.md
       - Bridge:
           - products/bridge/index.md
       - Roborigo:
