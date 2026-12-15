@@ -1,5 +1,8 @@
 # Chapter 5: Trajectory Generation
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: Implement automatic trajectory generation, for example, automatically generating a trajectory from a given end-effector pose. This chapter introduces joint-space planning and Cartesian-space planning, and puts both into practice on JoyArm.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

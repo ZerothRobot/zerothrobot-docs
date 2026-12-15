@@ -36,6 +36,11 @@ jobs:
       - name: Build site and validate links
         run: mkdocs build --strict
 
+      - name: Check bilingual layouts and offline rendering
+        run: |
+          npm install --prefix "$RUNNER_TEMP/docs-check" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          NODE_PATH="$RUNNER_TEMP/docs-check/node_modules" node scripts/check_site.cjs
+
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build

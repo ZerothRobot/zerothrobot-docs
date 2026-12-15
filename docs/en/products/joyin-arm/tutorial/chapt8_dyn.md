@@ -1,5 +1,8 @@
 # Chapter 8: Dynamics and Control
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: This chapter explains robotic arm dynamics and its application in control. Dynamics has two major uses: simulation, where torques are given to compute states, and control, where states are given to compute torques. The chapter compares the computational efficiency of the Lagrange and Newton-Euler methods, derives the structure of the dynamics equations, and implements robotic arm control based on dynamic effects.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

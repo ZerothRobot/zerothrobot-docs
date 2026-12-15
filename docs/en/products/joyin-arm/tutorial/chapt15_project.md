@@ -1,5 +1,8 @@
 # Chapter 15: JoyArm Integrated Project
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: The closing comprehensive project of the whole tutorial, integrating the basic part (kinematics/trajectory/control), the advanced part (ROS2/force control), and the application part (vision/teaching/end effectors/user interfaces) into one complete closed-loop task.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

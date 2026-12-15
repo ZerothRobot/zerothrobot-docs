@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% set first = page.toc | first %}
+  {% if first and first.children %}
+    <details class="page-toc">
+      <summary>{{ lang.t("toc") }}</summary>
+      <ul>
+        {% for item in first.children recursive %}
+          <li>
+            <a href="{{ item.url | e }}">{{ item.title }}</a>
+            {% if item.children %}<ul>{{ loop(item.children) }}</ul>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
+
+{% block config %}
+  {# 搜索索引及结果链接均相对于当前语言首页。 #}
+  {% if lang.t("language") == "en" %}
+    {{ super() | replace('"base": "' ~ base_url ~ '"', '"base": "' ~ base_url.rstrip('/') ~ '/en/"') }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {% if page and 'class="mermaid"' in page.content %}
+    <script src="{{ 'assets/vendor/mermaid/mermaid.min.js' | url }}"></script>
+  {% endif %}
+  {{ super() }}
+  {% if page and 'class="arithmatex"' in page.content %}
+    <script src="{{ 'assets/joyin-arm/tutorial/javascripts/mathjax.js' | url }}"></script>
+    <script defer src="{{ 'assets/vendor/mathjax/tex-chtml.js' | url }}"></script>
+  {% endif %}
+{% endblock %}

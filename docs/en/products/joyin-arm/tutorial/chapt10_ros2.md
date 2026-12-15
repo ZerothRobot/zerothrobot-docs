@@ -1,5 +1,8 @@
 # Chapter 10: ROS 2
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: This chapter introduces the core concepts and ecosystem of the ROS2 robot operating system: basic concepts and workspace structure, topic communication, service communication, common tools and the ecosystem, and the moveit2 integration, and puts its ROS2 structure and implementation into practice on JoyArm.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

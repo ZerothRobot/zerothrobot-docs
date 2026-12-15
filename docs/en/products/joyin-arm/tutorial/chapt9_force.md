@@ -1,5 +1,8 @@
 # Chapter 9: Force Control
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: This chapter explains force control methods for robotic arms. Force control is divided into several categories, such as pure force control, hybrid force/position control, impedance control, and admittance control (see the classification diagram below).
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

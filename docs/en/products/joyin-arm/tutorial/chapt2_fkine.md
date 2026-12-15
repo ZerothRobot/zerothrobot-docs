@@ -45,8 +45,8 @@ The most fundamental and commonly used mathematical representation of a pose is 
 
 Every coordinate frame consists of **one origin** and **three mutually perpendicular unit axes**. If the three axes of $\{A\}$ are $\hat{X}_A, \hat{Y}_A, \hat{Z}_A$, the three axes of $\{B\}$ are $\hat{X}_B, \hat{Y}_B, \hat{Z}_B$, and the position of the origin of $\{B\}$ in $\{A\}$ is $^A\bm p_B$, then the pose $^A_B\bm{T}$ of $\{B\}$ relative to $\{A\}$ is described by two parts:
 
-- **Orientation $^A_B\bm{R}$ **: the coordinates of the three unit axes of $\{B\}$ expressed in $\{A\}$.
-- **Position $^A\bm p_B$ **: the position coordinates of the origin of frame $\{B\}$ in $\{A\}$.
+- **Orientation $^A_B\bm{R}$**: the coordinates of the three unit axes of $\{B\}$ expressed in $\{A\}$.
+- **Position $^A\bm p_B$**: the position coordinates of the origin of frame $\{B\}$ in $\{A\}$.
 
 Combining $^A_B\bm{R}$ and $^A\bm p_B$ gives the **homogeneous transformation matrix** $^A_B\bm{T}$:
 
@@ -209,7 +209,7 @@ $$
 ^A_B\bm{R}_{\text{intrinsic }ZYX}(\alpha,\beta,\gamma)=\bm{R}_Z(\alpha)\,\bm{R}_Y(\beta)\,\bm{R}_X(\gamma)
 $$
 
-> 💡 Intuitive reading: let ${}^A_B R = {}^0_1 R \cdot {}^1_2 R \cdot {}^2_3 R $; initially all three matrices are identity matrices (frames A and B coincide). After the first rotation ${}^0_1 R$ is no longer the identity, and then ${}^1_2 R$ and ${}^2_3 R$ cease to be identity.
+> 💡 Intuitive reading: let ${}^A_B R = {}^0_1 R \cdot {}^1_2 R \cdot {}^2_3 R$; initially all three matrices are identity matrices (frames A and B coincide). After the first rotation ${}^0_1 R$ is no longer the identity, and then ${}^1_2 R$ and ${}^2_3 R$ cease to be identity.
 
 #### 2.1.3 Extrinsic fixed angles (X-Y-Z, i.e. RPY angles)
 
@@ -229,7 +229,7 @@ $$
 ^A_B\bm{R}_{\text{extrinsic }XYZ}(\gamma,\beta,\alpha)=\bm{R}_Z(\alpha)\,\bm{R}_Y(\beta)\,\bm{R}_X(\gamma)
 $$
 
-> 💡 Intuitive reading: let $ {}^A_B R = {}^0_1 R \cdot {}^1_2 R \cdot {}^2_3 R $; initially all three matrices are identity matrices (frames A and B coincide). After the first rotation ${}^2_3 R$ is no longer the identity, and then ${}^1_2 R$ and ${}^0_1 R$ cease to be identity.
+> 💡 Intuitive reading: let ${}^A_B R = {}^0_1 R \cdot {}^1_2 R \cdot {}^2_3 R$; initially all three matrices are identity matrices (frames A and B coincide). After the first rotation ${}^2_3 R$ is no longer the identity, and then ${}^1_2 R$ and ${}^0_1 R$ cease to be identity.
 
 #### 2.1.4 Why the two expressions are identical
 
@@ -358,7 +358,7 @@ This section uses the **modified D-H (Modified Denavit-Hartenberg, MDH) paramete
 
 #### 3.1.1 Numbering of joints and links
 
-![Image placeholder: annotated photo of JoyArm joints and links]()
+*Illustration pending (annotated photo of JoyArm joints and links)*
 
 Taking the JoyArm robotic arm above as an example: this arm is a **6 DOF serial revolute-joint robotic arm** (6R): 6 revolute joints; the rigid member between two adjacent joints is a link, and joint $i$ drives the link $i$ rigidly attached to it.
 
@@ -384,7 +384,7 @@ Taking the JoyArm robotic arm above as an example: this arm is a **6 DOF serial 
 
 Applying the frame assignment rules above to the JoyArm robotic arm yields the link frames, base frame, and tool frame shown in the figure below. The figure marks the $Z$ axis (joint rotation axis) and $X$ axis (common perpendicular) of each frame, which are the basis for deriving the MDH parameter table.
 
-![Image placeholder: annotated JoyArm link frames 1-6 (joint axes, link frames, end-effector frame, base frame)]()
+*Illustration pending (annotated JoyArm link frames 1-6 (joint axes, link frames, end-effector frame, base frame))*
 
 > 📌 Frame assignment results are **not unique** (there are several legal choices for the positive/negative direction of the $Z$ axis and for the direction of the $X$ axis), but the finally computed pose $^0_n\bm{T}$ or $^0_E \bm{T}$ should be unique.
 
@@ -392,7 +392,7 @@ Applying the frame assignment rules above to the JoyArm robotic arm yields the l
 
 #### 3.2.1 Geometric meaning of the four parameters
 
-![Image placeholder: schematic diagram of MDH link parameters]()
+*Illustration pending (schematic diagram of MDH link parameters)*
 
 The relative pose between adjacent link frames $\{i-1\}$ and $\{i\}$ is completely described by the following 4 parameters:
 
@@ -403,7 +403,7 @@ The relative pose between adjacent link frames $\{i-1\}$ and $\{i\}$ is complete
 | Link offset | $d_i$ | The length of translating $\hat{X}_{i-1}$ along $\hat{Z}_i$ to $\hat{X}_i$ | The **offset** on the joint axis (constant for a revolute joint) |
 | Joint angle | $\theta_i$ | The angle of rotating $\hat{X}_{i-1}$ about $\hat{Z}_i$ to $\hat{X}_i$ | The joint **rotation angle** (the variable of a revolute joint) |
 
-> 💡 **Mnemonic**: $ \alpha_{i-1},a_{i-1}$ describe the **link geometry** (constants); $d_i, \theta_i$ describe the **joint motion**. For an all-revolute-joint robotic arm, **$\theta_i$ is the variable** and the other three parameters are constants.
+> 💡 **Mnemonic**: $\alpha_{i-1},a_{i-1}$ describe the **link geometry** (constants); $d_i, \theta_i$ describe the **joint motion**. For an all-revolute-joint robotic arm, **$\theta_i$ is the variable** and the other three parameters are constants.
 
 #### 3.2.2 JoyArm MDH parameter table
 
@@ -520,7 +520,7 @@ $$
 ^0_e\bm{T}(\theta_1,\cdots,\theta_6)=^0_1\bm{T}(\theta_1)\cdots{ }^{n-1}_n\bm{T}(\theta_n)\cdot^n_e\bm{T}
 $$
 
-The equation above is the arm's position forward kinematics equation**: given each joint angle, the end-effector pose $^0_e\bm{T}$ is solved.
+The equation above is the arm's position forward kinematics equation: given each joint angle, the end-effector pose $^0_e\bm{T}$ is solved.
 
 ### 4.3 Solving forward kinematics with URDF + a library
 
@@ -569,7 +569,7 @@ URDF describes the robot's geometric structure with a tree structure of "parent-
 
 The visualization of the JoyArm robotic arm URDF in [URDF Studio](https://urdf.d-robotics.cc/) (you can also preview it with a URDF visualization extension in VS Code) is as follows.
 
-![Image placeholder: JoyArm URDF visualized in URDF Studio]()
+*Illustration pending (JoyArm URDF visualized in URDF Studio)*
 
 URDF is compatible with almost all mainstream simulators and robotics computation libraries; it can be imported into a simulator as a digital model for simulation, and can also be loaded into a robotics computation library for robot planning and control.
 

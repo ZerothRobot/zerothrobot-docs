@@ -1,5 +1,8 @@
 # Chapter 11: State Monitoring and Safety Protection
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: Aimed at real-machine applications, this chapter introduces the state monitoring and software safety protection mechanisms of the robotic arm during operation: the relevant state quantities and protection strategies are introduced at the joint level, the end-effector level, and the whole-machine level respectively, complemented by the remaining state quantities and user-initiated protection.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

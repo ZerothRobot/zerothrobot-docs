@@ -1,5 +1,8 @@
 # Chapter 13: End Effectors
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: This chapter introduces the unified architecture and identification scheme of JoyArm end effectors (including the magnetic quick-release type), and explains the principles and all common functions of each type of common end effector section by section (the end effector chapter in the usage part only covers operation; the principles are supplemented here).
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

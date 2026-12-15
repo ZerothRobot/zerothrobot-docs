@@ -99,7 +99,7 @@ These terms describe "what a robotic arm looks like and how it can move"; they a
 
 If you strip away the "outer shell" of a robotic arm, what remains is a kinematic chain strung together as **base → joint → link → joint → … → end effector**. The figure below shows the component composition of JoyArm:
 
-![Image placeholder: composition of the JoyArm robotic arm]()
+*Illustration pending (composition of the JoyArm robotic arm)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
@@ -117,7 +117,7 @@ The number of repeated "joint—link" segments in a robotic arm often determines
 
 After understanding "what it looks like", you also need a set of key parameters that describe "what it can do and how far it can reach". These are the basic metrics for robotic arm selection and performance evaluation:
 
-![Image placeholder: JoyArm key parameters illustrated: degrees of freedom, reach, and workspace]()
+*Illustration pending (JoyArm key parameters illustrated: degrees of freedom, reach, and workspace)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
@@ -132,7 +132,7 @@ After understanding "what it looks like", you also need a set of key parameters 
 
 For the robotic arm to move the end effector precisely to a point, there must first be a "common language" for describing position and orientation: the **reference coordinate frame** system. Robotic arms commonly use the following frames:
 
-![Image placeholder: JoyArm standard coordinate frame system]()
+*Illustration pending (JoyArm standard coordinate frame system)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|

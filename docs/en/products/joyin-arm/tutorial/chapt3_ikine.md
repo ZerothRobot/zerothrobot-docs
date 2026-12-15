@@ -216,6 +216,7 @@ y_5\\
 z_5
 \end{bmatrix}
 $$
+
 When joint 1 rotates, it drives the motion plane containing joints 2, 3, and 4 to rotate about the base axis. Viewed from above the base, the direction of the projection of $O_5$ in the horizontal plane is the direction toward which this motion plane needs to turn.
 
 Therefore, the first joint angle is
@@ -276,7 +277,11 @@ $$
 q_6=\operatorname{atan2}(R_{10},R_{00})
 $$
 
-where $\bm R=\bigl[\bm R_Z(\phi)\bm R_X(\alpha_4)\bm R_Z(q_5)\bm R_X(\alpha_5)\bigr]^{\top}\bm Q$, that is, the already-solved $\phi$ and $q_5$ are further removed from $\bm Q$, and the remaining rotation is used to solve $q_6$.
+Remove the rotations for the known angles $\phi$ and $q_5$ from $\bm Q$. The remaining rotation matrix $\bm R$ is used to solve for $q_6$.
+
+$$
+\bm R=\bigl[\bm R_Z(\phi)\bm R_X(\alpha_4)\bm R_Z(q_5)\bm R_X(\alpha_5)\bigr]^{\top}\bm Q
+$$
 
 When $|\sin q_5|\to0$, that is, $q_5=0$ or $180°$, $\phi$ and $q_6$ appear only as the combined angle $(\phi\pm q_6)$ and cannot be determined separately. In this case you can fix a reference value of $q_6$ and solve back for $\phi$ from the combined angle, choosing a representative solution from infinitely many equivalent angles. _reduced_orientation() is responsible for eliminating the known rotations, and _solve_phi_q56() is responsible for extracting the combined angle and wrist angles while keeping the wrist flip branches.
 

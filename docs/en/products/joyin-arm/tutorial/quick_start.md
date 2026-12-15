@@ -1,5 +1,8 @@
 # Quick start
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: No theory or formulas. Follow the "unboxing and inspection → single-motor setup and testing → full-arm assembly → power-on initialization → running the example programs" workflow to get the robotic arm running quickly. For explanations of the principles behind forward and inverse kinematics, dynamics, planning and control, and so on, see [Basics](chapt1_intro.md), [Advanced](chapt7_urdf.md), and [Applications](chapt11_safety.md).
 
 ## 1 Operating safety notes (must read)

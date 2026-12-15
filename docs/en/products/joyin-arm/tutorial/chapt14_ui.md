@@ -1,5 +1,8 @@
 # Chapter 14: User Interfaces
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: This chapter introduces the various user interaction interfaces that the robotic arm exposes to the outside world: the UI interface, speech recognition and synthesis, camera calibration and image recognition parsing, NFC cards, UWB, and motion-sensing devices.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

@@ -1,4 +1,33 @@
+# Python 虚拟环境与缓存
 .venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# MkDocs 构建产物
 /site/
+
+# Node.js 依赖
+node_modules/
+
+# Playwright 测试产物
+/test-results/
+/playwright-report/
+/blob-report/
+
+# 本地环境配置
+.env
+.env.*
+!.env.example
+
+# 编辑器临时文件
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统临时文件
+.DS_Store
+Thumbs.db
+Desktop.ini

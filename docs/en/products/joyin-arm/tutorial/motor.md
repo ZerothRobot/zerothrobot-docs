@@ -1,5 +1,8 @@
 # Joint motor
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: Describes how to control a single joint motor with Python and C++ programs.
 
 ## 1 Hardware preparation

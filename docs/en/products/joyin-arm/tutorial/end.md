@@ -1,5 +1,8 @@
 # End effector
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: For readers who want to start using it right away, this chapter covers only the operation steps for the various end effectors (mainly the two-finger gripper) and does not explain the theory (for theory, see [Chapter 13](chapt13_endeffector.md) in the applications part).
 
 <!-- ✍️ Writing guide (HTML comment, not rendered online; can be kept or deleted once the chapter is finalized)

@@ -482,7 +482,7 @@ Fix the base and adjust the six body joints to the agreed zero position. The gri
 
 Divide the solid parts according to the method in Section 4.2: the gripper's fixed body goes into `link_end`, the rotor and drive gear of motor 7 go into `link_end1`, and the fingers on both sides and their racks go into `link_end_finger1/2` respectively. Check that each solid belongs to only one link.
 
-![Image placeholder: gripper solid part grouping]()
+*Illustration pending (gripper solid part grouping)*
 
 **Stage check:** The top-level assembly rebuilds completely; the zero position can be restored; each solid part has exactly one owner. As described in Section 5.5.2, the gripper is divided into a fixed body, rotating drive parts, and two translating fingers, and is not merged entirely into `link6`.
 
@@ -701,8 +701,8 @@ After configuring the body up to `link6`, continue to build the gripper branch. 
 | 2. Add the motor 7 drive node | Select the parent node `link_end` and add `link_end1`; set the joint to `joint_end1` with type `revolute`, select the coordinate system of the same name and `axis_joint_end1`, and assign the rotor and gear. | ![Adding the motor 7 drive node](../../../../assets/joyin-arm/tutorial/images/chapt7_urdf/urdf_config_link_end1.png) |
 | 3. Add the first finger | Under `link_end`, add `link_end_finger1`; set the joint to `joint_end_pris1` with type `prismatic`, select the coordinate system of the same name and `axis_joint_end_pris1`, and assign the finger and rack. | ![Adding the first finger](../../../../assets/joyin-arm/tutorial/images/chapt7_urdf/urdf_config_finger1.png) |
 | 4. Add the second finger | Under `link_end`, add `link_end_finger2`; set the joint to `joint_end_pris2` with type `prismatic`, select the coordinate system of the same name and `axis_joint_end_pris2`, and assign the finger and rack on the other side. | ![Adding the second finger](../../../../assets/joyin-arm/tutorial/images/chapt7_urdf/urdf_config_finger2.png) |
-| 5. Add the gripping center reference frame | Skip this empty reference node in the plug-in; after export, add it manually as described in "Adding tool reference frames after export" in Section 5.6. | ![Image placeholder: adding the gripping center reference frame to the exported URDF]() |
-| 6. Add the closed fingertip reference frame | Skip this empty reference node in the plug-in; after export, add it manually as described in "Adding tool reference frames after export" in Section 5.6. | ![Image placeholder: adding the closed fingertip reference frame to the exported URDF]() |
+| 5. Add the gripping center reference frame | Skip this empty reference node in the plug-in; after export, add it manually as described in "Adding tool reference frames after export" in Section 5.6. | *Illustration pending (adding the gripping center reference frame to the exported URDF)* |
+| 6. Add the closed fingertip reference frame | Skip this empty reference node in the plug-in; after export, add it manually as described in "Adding tool reference frames after export" in Section 5.6. | *Illustration pending (adding the closed fingertip reference frame to the exported URDF)* |
 
 The kinematic tree of the gripper branch is as follows; the nodes are written with the actual model names (for the mapping to the tutorial names, see Section 5.1.1):
 
@@ -726,7 +726,7 @@ The finger displacement satisfies $q_{finger}=0.00842q_{end1}$, and the multipli
 
 | Step | Description | Screenshot |
 |:---:|:---:|:---:|
-| Set the mimic for both fingers | In the joint properties dialog, configure the two prismatic joints in turn: select "Mimic Other Joint", link it to `joint_end1`, and set the multiplier to `0.00842` and the offset to `0`. | ![Image placeholder: setting the finger mimic in the SW2URDF joint properties dialog]() |
+| Set the mimic for both fingers | In the joint properties dialog, configure the two prismatic joints in turn: select "Mimic Other Joint", link it to `joint_end1`, and set the multiplier to `0.00842` and the offset to `0`. | *Illustration pending (setting the finger mimic in the SW2URDF joint properties dialog)* |
 
 **Stage check:** The six-axis body is connected continuously; the parent-child relationships, motion axes, and `mimic` configuration of the gripper branch are correct; the two tool reference nodes are left to be added manually after export. Save the export configuration.
 

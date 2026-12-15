@@ -1,0 +1,7 @@
+{% extends "main.html" %}
+{% block htmltitle %}<title>404 · 页面未找到 · Page not found</title>{% endblock %}
+{% block content %}
+  <h1>404</h1>
+  <p lang="zh">页面未找到。<a href="{{ 'index.html' | url }}">返回中文首页</a></p>
+  <p lang="en">Page not found. <a href="{{ 'en/index.html' | url }}">Go to the English home page</a></p>
+{% endblock %}

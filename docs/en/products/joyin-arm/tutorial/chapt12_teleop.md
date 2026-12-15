@@ -1,5 +1,8 @@
 # Chapter 12: Teaching and Teleoperation
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: This chapter introduces teaching and teleoperation techniques for robotic arms, covering same-arm teaching, leader-follower scaled isomorphic arms, end-effector data recording and playback for leader-follower non-isomorphic arms, and data recording from a leader-side VR spatial controller, among other approaches.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)

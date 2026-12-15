@@ -1,5 +1,7 @@
 hooks:
   - hooks/i18n_assets.py
+  - hooks/languages.py
+  - hooks/images.py
 
 site_name: ZerothRobot 文档中心
 site_description: ZerothRobot 产品、使用与开发文档
@@ -10,6 +12,8 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  custom_dir: overrides
+  font: false
   favicon: assets/images/zeroth-logo.png
   icon:
     repo: fontawesome/brands/github
@@ -17,8 +21,6 @@ theme:
   language: zh
   features:
     - navigation.sections
-    - navigation.expand
-    - navigation.indexes
     - navigation.top
     - search.highlight
     - search.suggest
@@ -135,24 +137,20 @@ extra_css:
 extra_javascript:
   - assets/javascripts/site.js
   - assets/joyin-arm/tutorial/javascripts/image-viewer.js
-  - assets/joyin-arm/tutorial/javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
   - 文档首页: index.md
   - 产品文档:
-      - products/index.md
+      - 产品总览: products/index.md
       - M1_EDU:
-          - products/m1_edu/index.md
+          - 产品概览: products/m1_edu/index.md
           - 训练与回放: products/m1_edu/training.md
           - 策略准备与打包: products/m1_edu/policy.md
           - 真机部署: products/m1_edu/deployment.md
-      - Bridge:
-          - products/bridge/index.md
-      - Roborigo:
-          - products/roborigo/index.md
+      - Bridge: products/bridge/index.md
+      - Roborigo: products/roborigo/index.md
       - Joyin Arm:
-          - products/joyin-arm/index.md
+          - 产品概览: products/joyin-arm/index.md
           - 机械臂教程:
               - 教程首页: products/joyin-arm/tutorial/index.md
               - 使用篇:

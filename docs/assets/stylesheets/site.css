@@ -1,3 +1,10 @@
+/* 统一不同视口宽度下的 rem 基准，保留浏览器默认字号设置。 */
+@media screen {
+  html {
+    font-size: 125%;
+  }
+}
+
 /* ---------- 品牌色与阅读底色 ---------- */
 :root,
 body[data-md-color-scheme="default"] {
@@ -47,6 +54,17 @@ body[data-md-color-scheme="slate"] {
   border: 1px solid rgb(28 28 26 / 16%);
   border-radius: 6px;
   background: #f6f6f6;
+}
+
+.md-header .md-search__input::placeholder {
+  color: var(--md-default-fg-color--light);
+  opacity: 1;
+}
+
+.md-header .md-select .md-select__inner {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .md-search__input {
@@ -240,6 +258,10 @@ body[data-md-color-scheme="slate"] {
   line-height: 1.55;
 }
 
+.md-sidebar--primary .md-nav--primary .md-nav__item label[for="__toc"] + a.md-nav__link {
+  display: flex;
+}
+
 .md-sidebar--primary .md-nav__item > label.md-nav__link[for="__toc"] {
   display: none !important;
 }
@@ -252,7 +274,7 @@ body[data-md-color-scheme="slate"] {
   padding-right: 0;
 }
 
-/* 侧栏沿用现有目录，仅隐藏仓库入口行。 */
+/* 宽屏时仓库入口位于顶栏。 */
 .md-sidebar--primary .md-nav__source {
   display: none;
 }
@@ -340,62 +362,9 @@ body[data-md-color-scheme="slate"] {
   margin-left: 0 !important;
   pointer-events: none;
   place-items: center;
-  border-radius: 50%;
   color: var(--md-default-fg-color--light);
   opacity: 0.8;
-  transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
-}
-
-/* 有首页的分组将标题链接与展开按钮分开，避免两个操作区互相遮挡。 */
-.md-nav--primary .md-nav__container.md-nav__link {
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  align-items: stretch;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.md-nav--primary .md-nav__container > a.md-nav__link {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0 !important;
-  padding: 0.4rem 0.8rem !important;
-}
-
-.md-nav--primary .md-nav__container > label.md-nav__link {
-  position: static;
-  display: grid;
-  flex: 0 0 2.5rem;
-  width: 2.5rem;
-  max-width: 2.5rem;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  margin: 0 !important;
-  padding: 0.4rem 0 !important;
-}
-
-.md-nav--primary .md-nav__container > label.md-nav__link .md-nav__icon {
-  position: static;
-  right: auto;
-  margin: 0 !important;
-}
-
-.md-nav--primary .md-nav__container > label.md-nav__link .md-nav__icon::after {
-  transform: rotate(0deg);
-  transition: transform 140ms ease;
-}
-
-.md-nav--primary .md-nav__toggle:checked ~ .md-nav__container > label.md-nav__link .md-nav__icon::after,
-.md-sidebar--primary .md-nav__toggle:checked ~ .md-nav__container > label.md-nav__link .md-nav__icon::after {
-  transform: rotate(90deg);
-}
-
-.md-nav--primary label.md-nav__link:hover .md-nav__icon,
-.md-nav--primary label.md-nav__link:focus-visible .md-nav__icon {
-  color: var(--md-accent-fg-color);
-  background: color-mix(in srgb, var(--md-accent-fg-color) 10%, transparent);
+  transition: color 140ms ease;
 }
 
 .md-nav--secondary .md-nav__link,
@@ -534,7 +503,50 @@ body[data-md-color-scheme="slate"] {
   background: #171817;
 }
 
+.md-footer-meta__inner {
+  justify-content: center;
+}
+
+.md-footer-meta .md-copyright {
+  text-align: center;
+}
+
+/* ---------- 长公式和教程图片 ---------- */
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+}
+
+.md-typeset img[width][height] {
+  height: auto;
+}
+
 /* ---------- 小屏布局 ---------- */
+@media screen and (min-width: 76.25em), print {
+  .md-typeset details.page-toc {
+    display: none;
+  }
+}
+
+.md-typeset details.page-toc {
+  margin: 0 0 1.2rem;
+  font-size: 0.78rem;
+  border-color: var(--md-primary-fg-color);
+}
+
+.md-typeset details.page-toc > summary {
+  padding-left: 0.8rem;
+  background: color-mix(in srgb, var(--md-primary-fg-color) 8%, transparent);
+}
+
+.md-typeset details.page-toc > summary::before {
+  display: none;
+}
+
+.md-typeset .page-toc ul {
+  margin-left: 0;
+  list-style: none;
+}
+
 @media screen and (max-width: 76.1875em) {
   .md-content__inner {
     padding-top: 1.5rem;
@@ -584,6 +596,35 @@ body[data-md-color-scheme="slate"] {
   order: 13;
 }
 
+
+@media screen and (min-width: 60em) {
+  .md-header__inner > label[for="__search"] {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 30em) {
+  .md-header__inner > .md-header__source {
+    display: none;
+  }
+
+  .md-sidebar--primary .md-nav__source {
+    display: block;
+  }
+
+  .md-sidebar--primary .md-source {
+    display: flex;
+    align-items: center;
+  }
+
+  .md-sidebar--primary .md-source__repository {
+    display: block;
+  }
+
+  .md-header .md-header__title {
+    margin-inline: 0.2rem;
+  }
+}
 
 /* ---------- 图标与品牌标识 ---------- */
 .md-logo {
@@ -635,11 +676,6 @@ body[data-md-color-scheme="slate"] {
   display: none;
 }
 
-/* Center the theme attribution in the footer. */
-.md-footer-meta__inner {
-  justify-content: center;
-}
-
 /* ---------- 表格阅读尺寸 ---------- */
 .md-typeset table:not([class]) {
   font-size: inherit;
@@ -663,8 +699,4 @@ body[data-md-color-scheme="slate"] {
 .md-nav--secondary .md-nav__link .md-ellipsis {
   overflow: visible;
   text-overflow: clip;
-}
-
-.md-nav--primary label.md-nav__link {
-  align-items: flex-start;
 }

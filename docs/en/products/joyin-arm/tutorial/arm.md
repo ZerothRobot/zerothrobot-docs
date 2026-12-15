@@ -1,5 +1,8 @@
 # Complete robotic arm
 
+!!! note "Work in progress"
+    Some sections or supporting materials are incomplete.
+
 > 📌 **Overview**: For readers who want to start using it right away, no theoretical background is required; just follow the operations to get the complete arm moving.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered online; can be kept or deleted once the chapter is finalized)
