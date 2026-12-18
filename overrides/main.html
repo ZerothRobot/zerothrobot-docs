@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta.roborigo_product %}
+    <link rel="stylesheet" href="{{ 'assets/roborigo/product.css' | url }}">
+    <script defer src="{{ 'assets/roborigo/product.js' | url }}"></script>
+  {% endif %}
+{% endblock %}
+
 {% block content %}
   {% set first = page.toc | first %}
   {% if first and first.children %}

@@ -1,13 +1,39 @@
+---
+roborigo_product: true
+description: Roborigo 拥有 21 个自由度，采用模块化关节。结构件支持 FDM 3D 打印，强化学习策略在 RDK X5 上运行。
+---
+
+<div class="rr-guide" markdown="1">
+<div class="rr-intro" markdown="1">
+<div class="rr-heading" markdown="1">
+
 # Roborigo
 
-此页是 Roborigo 产品文档入口。具体产品型号、软件版本、运行环境和操作步骤需由产品团队确认后发布。
 
-## 文档目录
+</div>
+<div class="rr-overview" markdown="1">
 
-- **产品概览：** 产品定位、型号范围、系统组成和规格。
-- **快速开始：** 环境准备、安装、启动和首次验证。
-- **操作指南：** 任务配置、日常使用、更新和维护。
-- **开发参考：** 接口、SDK/API、示例与二次开发。
-- **故障排查：** 常见告警、日志收集和问题定位。
+<p class="rr-subtitle">开源人形机器人</p>
 
-产品资料补齐后，将各主题拆分为独立页面并在左侧导航登记。
+Roborigo 拥有 21 个自由度，采用模块化关节。结构件支持 FDM 3D 打印，强化学习策略在 RDK X5 上运行。
+
+</div>
+<div class="rr-links" markdown="1">
+
+[GitHub · ZerothRobot/roborigo](https://github.com/ZerothRobot/roborigo)
+
+</div>
+<div class="rr-visual">
+<div class="rr-figure">
+  <img src="../../assets/roborigo/roborigo.webp" width="614" height="960" alt="Roborigo 整机" fetchpriority="high">
+</div>
+</div>
+</div>
+
+## 产品文档 { #topics }
+
+- [装配指南](assembly/index.md)　按部位查看 22 步三维装配图，核对打印件和紧固件，下载离线网页和 PDF。
+- [论文复现 · Watch Your Step](papers/watch-your-step/index.md)　查看足点预测方法在 Roborigo 上的移植、六种地形仿真和评测结果。
+- [GitHub 仓库说明](repositories/index.md)　按任务查找硬件设计、机器人模型、动作重定向、策略训练和仿真代码。
+
+</div>

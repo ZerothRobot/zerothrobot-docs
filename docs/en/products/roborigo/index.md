@@ -1,13 +1,39 @@
+---
+roborigo_product: true
+description: Roborigo is an open-source humanoid robot with 21 degrees of freedom, FDM-printable parts and modular joints. It runs reinforcement learning policies on an RDK X5.
+---
+
+<div class="rr-guide" markdown="1">
+<div class="rr-intro" markdown="1">
+<div class="rr-heading" markdown="1">
+
 # Roborigo
 
-This page is the documentation entry point for the Roborigo product. The specific product models, software versions, runtime environments, and operating steps must be confirmed by the product team before publication.
 
-## Documentation contents
+</div>
+<div class="rr-overview" markdown="1">
 
-- **Product overview:** Product positioning, model range, system composition, and specifications.
-- **Quick start:** Environment preparation, installation, startup, and first verification.
-- **Operation guide:** Task configuration, daily use, updates, and maintenance.
-- **Development reference:** Interfaces, SDK/API, examples, and secondary development.
-- **Troubleshooting:** Common alarms, log collection, and issue diagnosis.
+<p class="rr-subtitle">Open-source humanoid robot</p>
 
-After the product material is complete, split each topic into a separate page and register it in the left navigation.
+Roborigo is an open-source humanoid robot with 21 degrees of freedom, FDM-printable parts and modular joints. It runs reinforcement learning policies on an RDK X5.
+
+</div>
+<div class="rr-links" markdown="1">
+
+[GitHub · ZerothRobot/roborigo](https://github.com/ZerothRobot/roborigo)
+
+</div>
+<div class="rr-visual">
+<div class="rr-figure">
+  <img src="../../assets/roborigo/roborigo.webp" width="614" height="960" alt="Roborigo humanoid robot" fetchpriority="high">
+</div>
+</div>
+</div>
+
+## Product documentation { #topics }
+
+- [Assembly guide](assembly/index.md) — Follow 22 interactive steps, check parts and fasteners, or download the offline guide and PDF.
+- [Paper reproduction · Watch Your Step](papers/watch-your-step/index.md) — Explore the Roborigo port, six terrain simulations and evaluation results.
+- [GitHub repositories](repositories/index.md) — Find hardware designs, robot models, motion retargeting, policy training and simulation code.
+
+</div>

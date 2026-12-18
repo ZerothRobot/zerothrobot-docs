@@ -3,6 +3,7 @@
 
 import json
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from mkdocs.plugins import event_priority
 
@@ -16,6 +17,22 @@ def on_template_context(context, template_name, config):
         ]
         context["config"] = dict(config, extra=dict(config.extra, alternate=alternate))
     return context
+
+
+def on_post_page(output, page, config):
+    # Material queries sitemap.xml below each hreflang URL. Here each URL is
+    # a translated product page, and the two guides share the same section IDs.
+    if page.meta.get("roborigo_product") and page.canonical_url and page.url.endswith("/"):
+        sitemap = Path(page.file.abs_dest_path).with_name("sitemap.xml")
+        sitemap.parent.mkdir(parents=True, exist_ok=True)
+        sitemap.write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"  <url><loc>{escape(page.canonical_url)}</loc></url>\n"
+            "</urlset>\n",
+            encoding="utf-8",
+        )
+    return output
 
 
 @event_priority(-110)

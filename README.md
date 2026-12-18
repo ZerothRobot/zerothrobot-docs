@@ -76,7 +76,7 @@ hooks/
 
 - `M1_EDU` covers mjlab training, simulation playback, policy packaging, and hardware deployment.
 - `Bridge` covers product information, quick start, operation, maintenance, and troubleshooting.
-- `Roborigo` covers product information, quick start, operation, maintenance, and troubleshooting.
+- `Roborigo` includes a product overview, an assembly guide with offline HTML and PDF downloads, paper reproductions, and a GitHub repository guide.
 - `Joyin Arm` includes its product landing page and robotic-arm tutorials for operation, fundamentals, advanced topics, and applications.
 - Add future products with matching Chinese and English pages, then update the navigation and product overview using verified product materials.
 

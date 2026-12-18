@@ -77,6 +77,10 @@ plugins:
             产品总览: Product Overview
             产品文档: Product Documentation
             产品概览: Product Overview
+            装配指南: Assembly Guide
+            GitHub 仓库说明: GitHub Repositories
+            仓库目录: Repository Index
+            论文复现: Paper Reproductions
             训练与回放: Training and Playback
             策略准备与打包: Policy Preparation and Packaging
             真机部署: Hardware Deployment
@@ -148,7 +152,22 @@ nav:
           - 策略准备与打包: products/m1_edu/policy.md
           - 真机部署: products/m1_edu/deployment.md
       - Bridge: products/bridge/index.md
-      - Roborigo: products/roborigo/index.md
+      - Roborigo:
+          - 产品概览: products/roborigo/index.md
+          - 装配指南: products/roborigo/assembly/index.md
+          - 论文复现:
+              - Watch Your Step: products/roborigo/papers/watch-your-step/index.md
+          - GitHub 仓库说明:
+              - 仓库目录: products/roborigo/repositories/index.md
+              - roborigo: products/roborigo/repositories/roborigo/index.md
+              - roborigo-WYS: products/roborigo/repositories/roborigo-wys/index.md
+              - roborigo-hardware: products/roborigo/repositories/roborigo-hardware/index.md
+              - roborigo-description: products/roborigo/repositories/roborigo-description/index.md
+              - roborigo-retarget: products/roborigo/repositories/roborigo-retarget/index.md
+              - roborigo-rl-mjlab: products/roborigo/repositories/roborigo-rl-mjlab/index.md
+              - roborigo-rl-isaaclab: products/roborigo/repositories/roborigo-rl-isaaclab/index.md
+              - roborigo-supermimic: products/roborigo/repositories/roborigo-supermimic/index.md
+              - zerothrobot-simulator: products/roborigo/repositories/zerothrobot-simulator/index.md
       - Joyin Arm:
           - 产品概览: products/joyin-arm/index.md
           - 机械臂教程:

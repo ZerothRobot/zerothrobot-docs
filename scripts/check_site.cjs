@@ -98,6 +98,55 @@ async function rendering(page, prefix) {
   await page.waitForFunction(() => document.querySelector("article .mermaid")?.offsetHeight > 100);
 }
 
+// Roborigo 共用一个资源目录。检查双语路径和按步骤跳转，无需安装 WebGL 驱动。
+async function roborigo(page, prefix) {
+  const lang = prefix ? "en" : "zh";
+  const asset = base + "assets/roborigo/roborigo-v0.2-assembly-";
+  await page.goto(base + prefix + "products/roborigo/");
+  const product = base + prefix + "products/roborigo/";
+  assert.equal(await page.locator("article a[download]").count(), 0);
+  assert.equal(await page.locator('article a[href="repositories/"]').count(), 1);
+  assert.equal(await page.locator(".rr-version").count(), 0);
+  await page.locator('article a[href="repositories/"]').click();
+  await page.waitForURL(product + "repositories/");
+  const entries = await page.locator("article tbody td:first-child a").evaluateAll(items => items.map(a => a.href));
+  assert.equal(new Set(entries).size, 9);
+  for (const url of entries) {
+    assert.ok(url.startsWith(product + "repositories/"), url);
+    assert.ok(fs.existsSync(path.join(root, new URL(url).pathname.slice("/docs/".length), "index.html")), url);
+  }
+  await page.goto(product);
+  await page.locator('article a[href="assembly/"]').click();
+  await page.waitForURL(product + "assembly/");
+  const guide = page.locator(".rr-guide");
+  assert.equal(await guide.locator(".rr-version").innerText(), "V0.2");
+  assert.ok(await guide.locator(".rr-figure img").evaluate(img => img.naturalWidth > 0));
+  const downloads = await guide.locator("a[download]").evaluateAll(items =>
+    items.map(a => [a.href, a.download])
+  );
+  for (const ext of ["html", "pdf"]) {
+    const url = asset + lang + "." + ext;
+    const name = path.basename(url);
+    assert.ok(downloads.some(([href, filename]) => href === url && filename === name), name);
+    assert.ok(fs.statSync(path.join(root, "assets/roborigo", name)).size > 0);
+  }
+  for (const width of [320, 390, 960, 1220, 1440]) {
+    await page.setViewportSize({ width, height: 810 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    assert.ok(await guide.locator(".rr-pdf").isVisible());
+  }
+  const scheme = await page.locator("body").getAttribute("data-md-color-scheme");
+  await guide.locator('a[href*="#step-07"]').click();
+  assert.equal(new URL(page.url()).pathname, new URL(asset + lang + ".html").pathname);
+  await page.waitForSelector("#languageLink:visible");
+  assert.equal(await page.locator("html").getAttribute("data-mode"), scheme);
+  assert.equal(await page.locator("#manualLink").evaluate(a => a.href), asset + lang + ".pdf#page=15");
+  const other = prefix ? "zh" : "en";
+  assert.equal(await page.locator("#languageLink").evaluate(a => a.href),
+    asset + other + ".html?theme=" + scheme + "#step-07");
+  assert.equal(await page.locator("#docBack").evaluate(a => a.href), product + "assembly/");
+}
+
 async function main() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -113,6 +162,7 @@ async function main() {
       await checkGroups(page, prefix);
       await navigation(page, prefix);
       await rendering(page, prefix);
+      await roborigo(page, prefix);
     }
     await page.goto(base + "404.html");
     const homes = await page.locator(".md-select__link").evaluateAll(items => items.map(a => a.href));

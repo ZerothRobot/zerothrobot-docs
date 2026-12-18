@@ -1,0 +1,345 @@
+/* Scoped to the Roborigo guide. Navigation, type and color follow the docs theme. */
+.md-typeset:has(> .rr-guide) {
+  position: relative;
+}
+
+/* Keep the standard edit action from narrowing the entire article. */
+.md-typeset:has(> .rr-guide) > .md-content__button {
+  position: absolute;
+  right: 1.25rem;
+  z-index: 1;
+}
+
+.rr-guide {
+  --rr-accent: color-mix(in srgb, var(--md-primary-fg-color--dark) 89%, #000);
+  --rr-muted: color-mix(in srgb, var(--md-default-fg-color) 72%, var(--md-default-bg-color));
+  --rr-border: color-mix(in srgb, var(--md-default-fg-color) 19%, transparent);
+  container: roborigo / inline-size;
+}
+
+[data-md-color-scheme="slate"] .rr-guide {
+  --rr-accent: var(--md-primary-fg-color);
+}
+
+.rr-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: 1rem;
+}
+
+.rr-heading {
+  display: flex;
+  align-self: end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.md-typeset .rr-heading h1 {
+  margin: 0;
+}
+
+.rr-version {
+  padding: .12rem .4rem;
+  border-radius: .22rem;
+  color: var(--rr-accent);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rr-overview {
+  align-self: center;
+  max-width: 26rem;
+}
+
+.rr-overview p.rr-subtitle {
+  margin: .52rem 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.38;
+  letter-spacing: -.02em;
+}
+
+.rr-overview p:last-child {
+  margin: .48rem 0 1.1rem;
+  color: var(--rr-muted);
+}
+
+.rr-links {
+  align-self: start;
+}
+
+.rr-actions,
+.rr-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .52rem;
+}
+
+.md-typeset .rr-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  min-height: 2.25rem;
+  padding: .45rem .78rem;
+  border: 1px solid var(--rr-border);
+  border-radius: .3rem;
+  color: var(--md-default-fg-color);
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1.42;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s;
+}
+
+.rr-button::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  flex: none;
+  font-size: 1.22em;
+  background: currentColor;
+  mask: var(--rr-icon) center / contain no-repeat;
+}
+
+.md-typeset .rr-view {
+  --rr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5'/%3E%3C/svg%3E");
+  color: var(--md-default-bg-color);
+  background: var(--rr-accent);
+  border-color: var(--rr-accent);
+}
+
+.md-typeset .rr-view:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--rr-accent) 80%, var(--md-default-fg-color));
+  color: var(--md-default-bg-color);
+}
+
+.rr-pdf {
+  --rr-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5'/%3E%3C/svg%3E");
+}
+
+.md-typeset .rr-pdf:is(:hover, :focus-visible) {
+  border-color: var(--rr-accent);
+  color: var(--rr-accent);
+  background: color-mix(in srgb, var(--rr-accent) 6%, transparent);
+}
+
+.rr-files {
+  gap: .2rem 1rem;
+  margin-top: .56rem;
+  font-size: .69rem;
+}
+
+.md-typeset .rr-guide a:not(.rr-button, .rr-figure) {
+  color: var(--rr-accent);
+}
+
+.rr-files a {
+  padding-block: .25rem;
+  white-space: nowrap;
+}
+
+.rr-files span {
+  margin-inline-start: .12rem;
+  color: var(--rr-muted);
+  font-size: .91em;
+}
+
+.rr-visual {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+}
+
+.rr-figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.rr-figure::before,
+.rr-figure::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+}
+
+.rr-figure::before {
+  --rr-grid: color-mix(in srgb, var(--rr-accent) 11%, transparent);
+  inset: 0;
+  background: linear-gradient(var(--rr-grid) 1px, transparent 1px) center / 22px 22px,
+              linear-gradient(90deg, var(--rr-grid) 1px, transparent 1px) center / 22px 22px,
+              radial-gradient(ellipse, color-mix(in srgb, var(--rr-accent) 8%, transparent), transparent 68%);
+  mask: radial-gradient(ellipse, black 36%, transparent 72%);
+}
+
+.rr-figure::after {
+  inset: 92% 16% 0;
+  background: radial-gradient(ellipse, rgb(0 30 45 / 18%), transparent 68%);
+}
+
+.md-typeset .rr-figure img[width][height] {
+  width: 100%;
+  height: clamp(14.4rem, 39cqi, 17.8rem);
+  object-fit: contain;
+}
+
+.md-typeset .rr-intro + h2 {
+  margin-top: 1.25rem;
+}
+
+.rr-guide table {
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-guide table a {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Enlarge the tap area without shifting numeric ranges off the text baseline. */
+.rr-guide table a::after {
+  position: absolute;
+  inset: -.4rem -.3rem;
+  content: "";
+}
+
+.rr-guide table a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.rr-guide .md-typeset__table,
+.rr-guide table:not([class]) {
+  width: 100%;
+  display: table;
+}
+
+.md-typeset .rr-guide table:not([class]) :is(th, td):nth-child(n+2) {
+  width: 26%;
+  white-space: nowrap;
+}
+
+.md-typeset .rr-guide li {
+  margin-block: .5rem;
+}
+
+@container roborigo (max-width: 620px) {
+  .rr-intro {
+    grid-template-columns: minmax(0, 1fr) 30%;
+    column-gap: .7rem;
+  }
+
+  .rr-heading {
+    grid-column: 1 / 3;
+  }
+
+  .rr-visual {
+    grid-row: 2 / 3;
+  }
+
+  .rr-figure::after {
+    display: none;
+  }
+
+  .rr-links {
+    grid-column: 1 / 3;
+    margin-top: .8rem;
+  }
+
+  .rr-overview p:last-child {
+    margin-bottom: 0;
+  }
+
+  .md-typeset .rr-figure img[width][height] {
+    height: auto;
+    max-height: 12rem;
+  }
+}
+
+@container roborigo (max-width: 420px) {
+  .rr-intro {
+    column-gap: .32rem;
+  }
+
+  .md-typeset .rr-heading h1 {
+    font-size: 1.45rem;
+  }
+
+  .rr-heading {
+    gap: .4rem;
+  }
+
+  .rr-version {
+    font-size: .6rem;
+  }
+
+  .rr-overview p.rr-subtitle {
+    font-size: .9rem;
+  }
+
+  .rr-overview p:last-child {
+    font-size: .73rem;
+    line-height: 1.6;
+  }
+
+  .rr-actions,
+  .rr-files {
+    justify-content: space-between;
+    gap: .35rem;
+  }
+
+  .md-typeset .rr-button {
+    flex: 1;
+    padding-inline: .32rem;
+    gap: .24rem;
+    font-size: .7rem;
+  }
+
+  .rr-files {
+    font-size: .65rem;
+  }
+
+  .md-typeset .rr-guide table:not([class]) :is(th, td) {
+    padding: .52rem .36rem;
+    font-size: .7rem;
+    line-height: 1.45;
+    min-width: 0;
+  }
+}
+
+@container roborigo (max-width: 305px) {
+  .md-typeset .rr-button {
+    padding-inline: .22rem;
+    font-size: .68rem;
+  }
+
+  .rr-button::before {
+    display: none;
+  }
+
+  .rr-files span {
+    display: block;
+  }
+
+  .md-typeset .rr-guide table:not([class]) :is(th,td):nth-child(n+2) {
+    white-space: normal;
+  }
+}
+
+.wys-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem .85rem;
+  margin: 1.2rem 0;
+}
+.md-typeset .wys-scenes figure { display: block; margin: 0; min-width: 0; }
+.md-typeset .wys-scenes img { display: block; width: 100%; border-radius: .25rem; }
+.md-typeset .wys-scenes figcaption { margin: .35rem 0 0; font-style: normal; font-size: .7rem; }
