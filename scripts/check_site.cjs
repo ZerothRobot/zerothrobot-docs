@@ -49,11 +49,7 @@ async function checkGroups(page, prefix) {
 }
 
 async function navigation(page, prefix) {
-  const openTraining = () => Promise.all([
-    page.waitForResponse(base + prefix + "search/search_index.json", { timeout: 30000 }),
-    page.goto(base + prefix + "products/m1_edu/training/")
-  ]);
-  await openTraining();
+  await page.goto(base + prefix + "products/m1_edu/training/");
   for (const width of [320, 390, 959, 960, 1024, 1219, 1220, 1440, 1599, 1600, 1920, 1999, 2000, 2560]) {
     await page.setViewportSize({ width, height: 810 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
@@ -69,28 +65,12 @@ async function navigation(page, prefix) {
       await page.click(".page-toc summary");
       await page.locator(".page-toc a").first().click();
       assert.ok(new URL(page.url()).hash);
-      await openTraining();
+      await page.goto(base + prefix + "products/m1_edu/training/");
     }
   }
   await page.click('header [data-md-component="palette"] label:visible');
-  // Material initializes its search worker asynchronously. Wait for the
-  // localized ready prompt before issuing the first query on slower runners.
-  await page.locator(".md-search__input").click();
-  await page.waitForFunction(() => {
-    const config = JSON.parse(document.querySelector("#__config").textContent);
-    return document.querySelector(".md-search-result__meta").textContent.trim() ===
-      config.translations["search.result.placeholder"];
-  }, null, { timeout: 30000 });
-  const query = page.locator(".md-search__input");
-  await query.pressSequentially("M1_EDU", { delay: 80 });
-  try {
-    await page.waitForSelector(".md-search-result__link", { timeout: 45000 });
-  } catch (error) {
-    console.error("Search failed", page.url(), await query.inputValue(),
-      await page.locator(".md-search-result__meta").textContent(),
-      await page.locator(".md-search-result__link").count());
-    throw error;
-  }
+  await page.fill(".md-search__input", "M1_EDU");
+  await page.waitForSelector(".md-search-result__link");
   const links = await page.locator(".md-search-result__link").evaluateAll(items => items.map(a => a.href));
   assert.ok(links.some(url => url.startsWith(base + prefix + "products/m1_edu/")));
   assert.ok(links.every(url => url.startsWith(base + "en/") === Boolean(prefix)));
@@ -173,10 +153,7 @@ async function main() {
     const page = await browser.newPage();
     const errors = [];
     page.setDefaultTimeout(10000);
-    page.on("pageerror", error => {
-      console.error(page.url(), error.message);
-      errors.push(error.message);
-    });
+    page.on("pageerror", error => errors.push(error.message));
     page.on("response", response => {
       if (response.status() >= 400 && response.url().includes("/assets/")) errors.push(response.url());
     });
