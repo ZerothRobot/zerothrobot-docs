@@ -84,7 +84,6 @@ The **robotic arm (Robotic Arm / Manipulator)** is almost the "common denominato
 
 > 🎯 This tutorial uses the **Zeroth Arm** as the physical robot for introductory robotic arm study — it lets you do something useful right away, connects to the main trunk of robotics theory, and lays a foundation for later study of more complex forms such as humanoid and quadruped robots.
 
-
 ## 2 A quick primer on basic concepts
 
 Robotics has a large number of technical terms, and beginners can easily get confused and be put off. This section gives each term an "intuitive explanation + role description" by category, so that you build an intuitive understanding before starting formal study.
@@ -97,9 +96,7 @@ These terms describe "what a robotic arm looks like and how it can move"; they a
 
 #### 2.1.1 Basic composition: base, joint, link, end effector
 
-If you strip away the "outer shell" of a robotic arm, what remains is a kinematic chain strung together as **base → joint → link → joint → … → end effector**. The figure below shows the component composition of Zeroth Arm:
-
-*Illustration pending (composition of the Zeroth Arm)*
+If you strip away the "outer shell" of a robotic arm, what remains is a kinematic chain strung together as **base → joint → link → joint → … → end effector**.
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
@@ -117,8 +114,6 @@ The number of repeated "joint—link" segments in a robotic arm often determines
 
 After understanding "what it looks like", you also need a set of key parameters that describe "what it can do and how far it can reach". These are the basic metrics for robotic arm selection and performance evaluation:
 
-*Illustration pending (Zeroth Arm key parameters illustrated: degrees of freedom, reach, and workspace)*
-
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
 | 自由度 | Degree of Freedom (DOF) | The number of **independent ways of moving** the robotic arm has, equal to the number of "variables" that can be controlled independently; usually one joint contributes 1 degree of freedom | Determines in how many ways the end effector can adjust its position and orientation; it is the core indicator of a robotic arm's flexibility |
@@ -131,8 +126,6 @@ After understanding "what it looks like", you also need a set of key parameters 
 #### 2.1.3 Coordinate frame system
 
 For the robotic arm to move the end effector precisely to a point, there must first be a "common language" for describing position and orientation: the **reference coordinate frame** system. Robotic arms commonly use the following frames:
-
-*Illustration pending (Zeroth Arm standard coordinate frame system)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|

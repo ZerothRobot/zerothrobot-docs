@@ -358,8 +358,6 @@ This section uses the **modified D-H (Modified Denavit-Hartenberg, MDH) paramete
 
 #### 3.1.1 Numbering of joints and links
 
-*Illustration pending (annotated photo of Zeroth Arm joints and links)*
-
 Taking the Zeroth Arm above as an example: this arm is a **6 DOF serial revolute-joint robotic arm** (6R): 6 revolute joints; the rigid member between two adjacent joints is a link, and joint $i$ drives the link $i$ rigidly attached to it.
 
 #### 3.1.2 MDH frame assignment steps
@@ -382,17 +380,13 @@ Taking the Zeroth Arm above as an example: this arm is a **6 DOF serial revolute
 
 #### 3.1.3 Zeroth Arm link frames
 
-Applying the frame assignment rules above to the Zeroth Arm yields the link frames, base frame, and tool frame shown in the figure below. The figure marks the $Z$ axis (joint rotation axis) and $X$ axis (common perpendicular) of each frame, which are the basis for deriving the MDH parameter table.
-
-*Illustration pending (annotated Zeroth Arm link frames 1-6 (joint axes, link frames, end-effector frame, base frame))*
+Apply the rules above to define the link, base, and tool frames of Zeroth Arm. Use the $Z$ axis (joint rotation axis) and $X$ axis (common perpendicular) of each frame to derive the MDH parameter table.
 
 > 📌 Frame assignment results are **not unique** (there are several legal choices for the positive/negative direction of the $Z$ axis and for the direction of the $X$ axis), but the finally computed pose $^0_n\bm{T}$ or $^0_E \bm{T}$ should be unique.
 
 ### 3.2 MDH parameter table
 
 #### 3.2.1 Geometric meaning of the four parameters
-
-*Illustration pending (schematic diagram of MDH link parameters)*
 
 The relative pose between adjacent link frames $\{i-1\}$ and $\{i\}$ is completely described by the following 4 parameters:
 
@@ -567,9 +561,7 @@ For example, the URDF for the arm base, joint 1, and link 1 is as follows:
 
 URDF describes the robot's geometric structure with a tree structure of "parent-child links + joint offsets"; it **does not depend on a specific D-H convention and is more general than the MDH method, staying closer to the structural design CAD**. The Zeroth Arm URDF is exported from the CAD assembly based on the method in [Chapter 7](chapt7_urdf.md).
 
-The visualization of the Zeroth Arm URDF in [URDF Studio](https://urdf.d-robotics.cc/) (you can also preview it with a URDF visualization extension in VS Code) is as follows.
-
-*Illustration pending (Zeroth Arm URDF visualized in URDF Studio)*
+Preview the Zeroth Arm model in [URDF Studio](https://urdf.d-robotics.cc/) or with a URDF visualization extension in VS Code.
 
 URDF is compatible with almost all mainstream simulators and robotics computation libraries; it can be imported into a simulator as a digital model for simulation, and can also be loaded into a robotics computation library for robot planning and control.
 

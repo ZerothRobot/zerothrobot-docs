@@ -1,11 +1,6 @@
 # Zeroth Arm tutorial
 
-Robotic arm rendering (To be added)
-
 Zeroth Arm is a collaborative robotic arm learning tutorial built around a physical robot, organized into four parts, **Usage, Basics, Advanced, and Applications**: get it running first, then understand the principles, and finally complete an integrated practical task. Every topic comes with reproducible hands-on practice, so it suits readers who are starting from scratch and want to actually build a robotic arm that is easy to use.
-
-Demo animation or video (To be added)
-
 
 ## Features and positioning
 
@@ -15,15 +10,9 @@ Demo animation or video (To be added)
 | **Practice** | Close to real tasks; reproducible steps | Paper projects detached from a physical robot | Developers who want to build a usable robotic arm |
 | **System** | From a single joint to the complete arm; full-stack coverage | Fragmented tutorials that cover only isolated points | Readers who want systematic mastery |
 
-
 ## Project guide
 
-This tutorial's documentation: [Zeroth Arm tutorial](index.md)
-
-CAD structural parts and the complete BOM: *To be added* (once ready, see [Usage: Quick start](quick_start.md))
-
-Control code: *repository link*
-
+[Quick start](quick_start.md)
 
 ## Chapter overview
 
@@ -141,15 +130,14 @@ Control code: *repository link*
   </tbody>
 </table>
 
-
 ## Main references and projects
 
 ### Main reference books
 
-| Title | Description | Link |
-|:---:|:---:|:---:|
-| Introduction to Robotics (4th edition) | By John J. Craig. A classic textbook on kinematics, Jacobians, dynamics, and force control; the main theoretical reference for the Basics and Advanced parts of this tutorial | *Please obtain the print or genuine electronic edition yourself* |
-| Robotics (4th edition) | By Cai Zixing and Xie Bin (Tsinghua University Press, 2022, ISBN 9787302598220). A classic Chinese textbook widely used in Chinese universities, covering spatial description, kinematics, dynamics, control, and trajectory planning | *To be added* |
+| Title | Description |
+|:---:|:---:|
+| Introduction to Robotics (4th edition) | By John J. Craig. A classic textbook on kinematics, Jacobians, dynamics, and force control; the main theoretical reference for the Basics and Advanced parts of this tutorial |
+| Robotics (4th edition) | By Cai Zixing and Xie Bin (Tsinghua University Press, 2022, ISBN 9787302598220). A classic Chinese textbook widely used in Chinese universities, covering spatial description, kinematics, dynamics, control, and trajectory planning |
 
 ### Main reference open-source projects
 
@@ -158,7 +146,6 @@ Control code: *repository link*
 | reBot robotic arm | An open-source six-axis robotic arm project by Seeed (6 DOF + gripper): reBot-DevArm provides the complete hardware and software drawings; reBotArm_control_py is a Pinocchio-based Python control library | [DevArm](https://github.com/Seeed-Projects/reBot-DevArm) / [control_py](https://github.com/vectorBH6/reBotArm_control_py) |
 | Panthera-HT_SDK | The official C++/Python SDK for the Panthera-HT six-axis robotic arm, supporting position/velocity/torque control, kinematics/dynamics modeling, and leader-follower teleoperation | https://github.com/HighTorque-Robotics/Panthera-HT_SDK |
 | Dummy-Robot | A super-mini six-axis robotic arm project by Zhihuijun (peng-zhihui), whose firmware core is kinematic orientation solving; fully open-sourced | https://github.com/peng-zhihui/Dummy-Robot |
-
 
 ## Open-source license
 

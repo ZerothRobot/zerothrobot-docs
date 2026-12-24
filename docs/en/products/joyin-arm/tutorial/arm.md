@@ -1,8 +1,5 @@
 # Complete robotic arm
 
-!!! note "Work in progress"
-    Some sections or supporting materials are incomplete.
-
 > 📌 **Overview**: For readers who want to start using it right away, no theoretical background is required; just follow the operations to get the complete arm moving.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered online; can be kept or deleted once the chapter is finalized)
@@ -38,8 +35,6 @@
 ## 2 Complete arm hardware parameters
 
 The physical robot supplied with Zeroth Arm is the **reBot Arm B601** series six-axis robotic arm (based on the open-source project reBot-DevArm), designed for desktop-level embodied intelligence applications and balancing payload capacity with flexibility. The series includes two models, B601-DM and B601-RS, which share the same main configuration and differ mainly in their joint motor solution. The main parameters are compared below:
-
-Zeroth Arm overall appearance + coordinate frame annotation figures
 
 | Parameter | reBot Arm B601-DM | reBot Arm B601-RS |
 |:---:|:---:|:---:|
@@ -91,13 +86,4 @@ The modified D-H (MDH) parameter table of the Zeroth Arm six-axis robotic arm is
 
 ### 6.2 Dynamics parameters
 
-The mass, center of mass position, and inertia parameters of each Zeroth Arm link, used for dynamics modeling and control (they can be extracted from the URDF exported in [Chapter 7](chapt7_urdf.md)):
-
-| Link i | Mass mᵢ (kg) | Center of mass position (m) | Inertia tensor (kg·m²) |
-|:---:|:---:|:---:|:---:|
-| 1 | *To be added* | *To be added* | *To be added* |
-| 2 | *To be added* | *To be added* | *To be added* |
-| 3 | *To be added* | *To be added* | *To be added* |
-| 4 | *To be added* | *To be added* | *To be added* |
-| 5 | *To be added* | *To be added* | *To be added* |
-| 6 | *To be added* | *To be added* | *To be added* |
+For dynamics modeling and control, extract the mass, center of mass, and inertia of each Zeroth Arm link from the URDF exported in [Chapter 7](chapt7_urdf.md).

@@ -1,14 +1,10 @@
 # 关节电机
 
-!!! note "编写中"
-    本页内容尚未完整，部分小节或资料待补充。
-
 > 📌 **概述**：介绍如何通过 Python、C++ 程序控制单关节电机。
 
 ## 1 硬件准备
 
-* USB转CAN线(图)
-* *待补充*机械臂(图)
+* USB 转 CAN 线
 
 ## 2 环境准备(Python)
 
@@ -27,7 +23,7 @@
 ### 2.2 拉取代码
 
 ```shell
-git clone *待补充*
+git clone https://github.com/joyin-dexhand/joyin_arm_tutorial.git
 cd joyin_arm_tutorial/joyarm_code
 ```
 

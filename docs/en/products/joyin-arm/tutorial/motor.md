@@ -1,14 +1,10 @@
 # Joint motor
 
-!!! note "Work in progress"
-    Some sections or supporting materials are incomplete.
-
 > 📌 **Overview**: Describes how to control a single joint motor with Python and C++ programs.
 
 ## 1 Hardware preparation
 
-* USB-to-CAN cable (image)
-* *To be added* robotic arm (image)
+* USB-to-CAN cable
 
 ## 2 Environment setup (Python)
 
@@ -27,7 +23,7 @@ This tutorial uses [uv](https://docs.astral.sh/uv/) throughout to manage the Pyt
 ### 2.2 Clone the code
 
 ```shell
-git clone *To be added*
+git clone https://github.com/joyin-dexhand/joyin_arm_tutorial.git
 cd joyin_arm_tutorial/joyarm_code
 ```
 
