@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "../site");
 const base = "http://localhost/docs/";
-const tutorial = "products/joyin-arm/tutorial/";
+const tutorial = "products/zeroth-arm/tutorial/";
 
 // 仅提供构建目录中的文件，阻止外部资源掩盖本地依赖缺失。
 async function serve(route) {

@@ -50,7 +50,7 @@ docs/
 ├── assets/                  # 中英文共用资源
 │   ├── images/
 │   ├── stylesheets/
-│   └── joyin-arm/tutorial/  # 教程图片、脚本与样式
+│   └── zeroth-arm/tutorial/  # 教程图片、脚本与样式
 ├── zh/                      # 中文内容，发布在站点根路径
 │   ├── index.md
 │   ├── faq.md

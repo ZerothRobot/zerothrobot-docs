@@ -7,7 +7,7 @@
 | `docs/assets/stylesheets/site.css` | 顶栏、导航断点、长公式及图像布局 |
 | `overrides/` | 双语错误页、按需加载本地渲染脚本 |
 | `hooks/` | 根据语言生成搜索索引，设置图片尺寸与延迟加载属性 |
-| `docs/{zh,en}/products/joyin-arm/tutorial/` | 同步修正公式、标注编写状态与缺少的配图 |
+| `docs/{zh,en}/products/zeroth-arm/tutorial/` | 同步修正公式、标注编写状态与缺少的配图 |
 | `scripts/` 与 GitHub Actions | 校验构建结果及浏览器交互 |
 
 ## 行为与验收

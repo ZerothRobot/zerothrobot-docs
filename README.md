@@ -50,7 +50,7 @@ docs/
 ├── assets/                  # Shared resources for Chinese and English
 │   ├── images/
 │   ├── stylesheets/
-│   └── joyin-arm/tutorial/  # Tutorial images, scripts, and styles
+│   └── zeroth-arm/tutorial/  # Tutorial images, scripts, and styles
 ├── zh/                      # Chinese content, served at the site root
 │   ├── index.md
 │   ├── faq.md

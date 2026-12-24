@@ -41,7 +41,7 @@
   {% endif %}
   {{ super() }}
   {% if page and 'class="arithmatex"' in page.content %}
-    <script src="{{ 'assets/joyin-arm/tutorial/javascripts/mathjax.js' | url }}"></script>
+    <script src="{{ 'assets/zeroth-arm/tutorial/javascripts/mathjax.js' | url }}"></script>
     <script defer src="{{ 'assets/vendor/mathjax/tex-chtml.js' | url }}"></script>
   {% endif %}
 {% endblock %}
