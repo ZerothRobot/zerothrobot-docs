@@ -168,7 +168,7 @@ nav:
               - roborigo-rl-isaaclab: products/roborigo/repositories/roborigo-rl-isaaclab/index.md
               - roborigo-supermimic: products/roborigo/repositories/roborigo-supermimic/index.md
               - zerothrobot-simulator: products/roborigo/repositories/zerothrobot-simulator/index.md
-      - Joyin Arm:
+      - Zeroth Arm:
           - 产品概览: products/joyin-arm/index.md
           - 机械臂教程:
               - 教程首页: products/joyin-arm/tutorial/index.md

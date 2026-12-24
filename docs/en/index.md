@@ -9,7 +9,7 @@ This site brings together usage and development material for ZerothRobot product
 | M1_EDU | [M1_EDU walking policy tutorial](products/m1_edu/index.md) | mjlab training, simulation playback, policy packaging, and hardware deployment |
 | Bridge | [Bridge product documentation](products/bridge/index.md) | Framework established, product material to be added |
 | Roborigo | [Roborigo product documentation](products/roborigo/index.md) | Product overview, assembly guide, paper reproductions and GitHub repositories |
-| Joyin Arm | [Joyin Arm product documentation](products/joyin-arm/index.md) | Robotic arm tutorial included |
+| Zeroth Arm | [Zeroth Arm product documentation](products/joyin-arm/index.md) | Robotic arm tutorial included |
 
 ## Frequently asked questions
 

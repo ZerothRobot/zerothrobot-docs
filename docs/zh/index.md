@@ -9,7 +9,7 @@
 | M1_EDU | [M1_EDU 行走策略教程](products/m1_edu/index.md) | mjlab 训练、仿真回放、策略打包与真机部署 |
 | Bridge | [Bridge 产品文档](products/bridge/index.md) | 框架已建立，产品资料待补充 |
 | Roborigo | [Roborigo 产品文档](products/roborigo/index.md) | 产品概览、装配指南、论文复现与 GitHub 仓库说明 |
-| Joyin Arm | [Joyin Arm 产品文档](products/joyin-arm/index.md) | 已收录机械臂教程 |
+| Zeroth Arm | [Zeroth Arm 产品文档](products/joyin-arm/index.md) | 已收录机械臂教程 |
 
 ## 常见问题
 
