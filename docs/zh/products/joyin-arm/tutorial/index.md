@@ -1,8 +1,8 @@
-# JoyArm 机械臂教程
+# Zeroth Arm 机械臂教程
 
 机械臂渲染图（待补充）
 
-JoyArm 是一套结合实机的协作机械臂学习教程，按 **使用、基础、进阶、应用** 四篇组织：先用起来，再讲清原理，最后完成综合实践任务。每个知识点都配可复现的实操，适合从零开始、想真正做出一台好用易用机械臂的读者。
+Zeroth Arm 是一套结合实机的协作机械臂学习教程，按 **使用、基础、进阶、应用** 四篇组织：先用起来，再讲清原理，最后完成综合实践任务。每个知识点都配可复现的实操，适合从零开始、想真正做出一台好用易用机械臂的读者。
 
 演示动图或视频（待补充）
 
@@ -18,7 +18,7 @@ JoyArm 是一套结合实机的协作机械臂学习教程，按 **使用、基�
 
 ## 项目指引
 
-本教程文档：[JoyArm 机械臂教程](https://joyin-dexhand.github.io/joyin_arm_tutorial/)
+本教程文档：[Zeroth Arm 机械臂教程](index.md)
 
 CAD结构件及完整BOM表：*待补充*（就绪后见[使用篇：快速上手](quick_start.md)）
 
@@ -134,7 +134,7 @@ CAD结构件及完整BOM表：*待补充*（就绪后见[使用篇：快速上�
       <td align="center"><a href="chapt14_ui">第十四章</a></td>
     </tr>
     <tr>
-      <td align="center">第十五章 JoyArm 综合实践项目</td>
+      <td align="center">第十五章 Zeroth Arm 综合实践项目</td>
       <td align="center">感知/规划/控制/交互全栈综合项目</td>
       <td align="center"><a href="chapt15_project">第十五章</a></td>
     </tr>

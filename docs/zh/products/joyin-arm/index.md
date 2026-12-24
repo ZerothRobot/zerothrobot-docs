@@ -4,4 +4,4 @@ Zeroth Arm 文档包含产品信息和机械臂教程。教程按使用、基础
 
 ## 机械臂教程
 
-[进入 JoyArm 机械臂教程](tutorial/index.md)
+[进入 Zeroth Arm 机械臂教程](tutorial/index.md)

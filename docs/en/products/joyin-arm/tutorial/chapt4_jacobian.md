@@ -1,6 +1,6 @@
 # Chapter 4: Velocity Kinematics and Statics
 
-> 📌 **Overview**: This chapter extends from "position" to "velocity and force": it analyzes the velocity transfer and force transfer characteristics between links, establishes the velocity kinematics relationship and the Jacobian matrix, discusses singularities during motion, and derives the statics relationship of the robotic arm. Finally, you will practice singularity analysis and end-effector payload estimation on JoyArm.
+> 📌 **Overview**: This chapter extends from "position" to "velocity and force": it analyzes the velocity transfer and force transfer characteristics between links, establishes the velocity kinematics relationship and the Jacobian matrix, discusses singularities during motion, and derives the statics relationship of the robotic arm. Finally, you will practice singularity analysis and end-effector payload estimation on Zeroth Arm.
 
 
 Chapter 2 determined the end-effector pose from the joint angles, and Chapter 3 solved the joint angles back from a target pose. But when the robotic arm actually moves, knowing only "where" is not enough: as each joint rotates at its current velocity, where will the end effector move, and how fast? Conversely, if you want the end effector to move in a specified direction, how fast should each joint rotate?
@@ -83,7 +83,7 @@ $$
 
 A joint's contribution depends not only on the joint velocity but also on the joint axis direction, the distance from the joint to the end effector, and the current pose of the robotic arm. The same set of joint velocities can produce completely different end-effector velocities in different poses.
 
-> 🖼️ **Figure placeholder (Figure 4-1: Superposition of velocity contributions from multiple joints)**: Draw the current configuration using the actual appearance of JoyArm; use thin cyan arrows to represent the end-effector velocity contribution produced by each joint individually, use a thick orange arrow to represent the superposed end-effector linear velocity, and show the angular velocity arc and red, green, and blue coordinate axes at the TCP.
+> 🖼️ **Figure placeholder (Figure 4-1: Superposition of velocity contributions from multiple joints)**: Draw the current configuration using the actual appearance of Zeroth Arm; use thin cyan arrows to represent the end-effector velocity contribution produced by each joint individually, use a thick orange arrow to represent the superposed end-effector linear velocity, and show the angular velocity arc and red, green, and blue coordinate axes at the TCP.
 
 ### 1.4 What the end-effector velocity contains
 
@@ -172,7 +172,7 @@ $$
 }
 $$
 
-The upper part describes how the joint rotation moves the end effector, and the lower part describes about which direction the joint makes the end effector rotate. The body joints of JoyArm are all revolute joints, so this formula is mainly used from here on.
+The upper part describes how the joint rotation moves the end effector, and the lower part describes about which direction the joint makes the end effector rotate. The body joints of Zeroth Arm are all revolute joints, so this formula is mainly used from here on.
 
 <details class="tutorial-details" markdown="1">
 <summary>Extension: Jacobian column for a prismatic joint</summary>
@@ -192,7 +192,7 @@ The Jacobian columns of revolute joints and prismatic joints both answer the sam
 
 </details>
 
-> 🖼️ **Figure placeholder (Figure 4-2: Geometric origin of a Jacobian column)**: Highlight one JoyArm revolute joint, mark the joint axis $\bm z_{i-1}$, a point on the axis $\bm o_{i-1}$, the TCP position $\bm o_e$, the position vector $\bm o_e-\bm o_{i-1}$, and the tangential velocity obtained from their cross product; reduce the opacity of the other joints.
+> 🖼️ **Figure placeholder (Figure 4-2: Geometric origin of a Jacobian column)**: Highlight one Zeroth Arm revolute joint, mark the joint axis $\bm z_{i-1}$, a point on the axis $\bm o_{i-1}$, the TCP position $\bm o_e$, the position vector $\bm o_e-\bm o_{i-1}$, and the tangential velocity obtained from their cross product; reduce the opacity of the other joints.
 
 ### 2.3 Deriving the Jacobian with the planar 2R robotic arm
 
@@ -258,9 +258,9 @@ The preceding derivations show two common methods.
 | Method | Basic idea | Suitable scenario | Use in this chapter |
 |:---:|:---:|:---:|:---:|
 | Differentiation method | Differentiate the end-effector position or pose relationship with respect to time, and collect the coefficients of each joint velocity | Simple structure, forward kinematics expression easy to expand | See how the Jacobian arises using the planar 2R arm |
-| Vector product method | Construct each column directly from the joint axis and the position from the joint to the end effector | Spatial serial robotic arms | Understand the contribution of each JoyArm joint to the end effector |
+| Vector product method | Construct each column directly from the joint axis and the position from the joint to the end effector | Spatial serial robotic arms | Understand the contribution of each Zeroth Arm joint to the end effector |
 
-For a six-DOF robotic arm such as JoyArm, manually expanding the complete forward kinematics and then differentiating it is both tedious and error-prone. Actual projects follow the approach from Chapter 2, "URDF + robotics computation library": the URDF provides the joint axes and link geometry, and Pinocchio then computes the Jacobian of the specified end-effector frame.
+For a six-DOF robotic arm such as Zeroth Arm, manually expanding the complete forward kinematics and then differentiating it is both tedious and error-prone. Actual projects follow the approach from Chapter 2, "URDF + robotics computation library": the URDF provides the joint axes and link geometry, and Pinocchio then computes the Jacobian of the specified end-effector frame.
 
 The core implementation is located in `joyarm_code/joyarm_core/robotics/jacobian/`. Provide the current joint angles and the target frame when calling it, and you get the $6\times n$ Jacobian in the base reference frame:
 
@@ -272,7 +272,7 @@ The computation here is the geometric Jacobian, with the end-effector velocity a
 
 #### 2.4.1 A concrete numerical velocity example
 
-Suppose the current joint angles of JoyArm are
+Suppose the current joint angles of Zeroth Arm are
 
 $$
 \bm q=[-18,-55,-55,-42,-18,22]^T\;{}^\circ
@@ -394,9 +394,9 @@ The specific singularity conditions of different robotic arms are determined by 
 | Shoulder singularity | The wrist reference point approaches a rotation axis of the shoulder, and some joints act in coincident directions | Some position motions require multiple joints to cooperate at high speed |
 | Wrist singularity | Two wrist rotation axes coincide, for example the case $\sin q_5=0$ in Chapter 3 | Two orientation angles cannot be adjusted independently |
 
-These names help you understand the problem from the configuration, while programmatic judgment still relies on the rank, smallest singular value, or condition number of the Jacobian. JoyArm's three consecutive parallel axes and wrist axis layout determine its specific singular poses; you cannot assume that all poses can produce six independent motion directions just because "six joints correspond to six degrees of freedom".
+These names help you understand the problem from the configuration, while programmatic judgment still relies on the rank, smallest singular value, or condition number of the Jacobian. Zeroth Arm's three consecutive parallel axes and wrist axis layout determine its specific singular poses; you cannot assume that all poses can produce six independent motion directions just because "six joints correspond to six degrees of freedom".
 
-> 🖼️ **Figure placeholder (Figure 4-3: Comparison of typical singular configurations)**: Show JoyArm's boundary or elbow singularity, shoulder singularity, and wrist singularity side by side; highlight the joint axes that coincide or act in related directions, and use gray arrows to mark the instantaneous motion directions lost by the end effector. The specific configurations need to be determined by computation based on the JoyArm model.
+> 🖼️ **Figure placeholder (Figure 4-3: Comparison of typical singular configurations)**: Show Zeroth Arm's boundary or elbow singularity, shoulder singularity, and wrist singularity side by side; highlight the joint axes that coincide or act in related directions, and use gray arrows to mark the instantaneous motion directions lost by the end effector. The specific configurations need to be determined by computation based on the Zeroth Arm model.
 
 ### 3.4 What happens near a singularity
 
@@ -436,7 +436,7 @@ where $\lambda$ is the damping coefficient. The ordinary pseudoinverse amplifies
 
 ### 4.1 Understanding end-effector load from holding a weight
 
-Suppose JoyArm's gripper holds a heavy object. The object produces a downward force at the end effector, and this force is transmitted through the links to each joint. Even if the robotic arm remains still, the joint motors must provide torque to maintain the current pose.
+Suppose Zeroth Arm's gripper holds a heavy object. The object produces a downward force at the end effector, and this force is transmitted through the links to each joint. Even if the robotic arm remains still, the joint motors must provide torque to maintain the current pose.
 
 The torque borne by a joint depends not only on the mass of the object but also on the pose of the robotic arm. For example, when the arm is extended horizontally, the moment arm from the object to the shoulder joint is longer, so the shoulder joint usually needs to provide a larger torque; after the arm is retracted, the moment arm shortens, and the joint torque produced by the same object also changes.
 
@@ -510,7 +510,7 @@ $$
 
 > 📌 **Sign convention**: The above equation treats $\bm F$ as the generalized force that the end effector must apply to the outside. If $\bm F_{\mathrm{ext}}$ denotes the external force actually applied by the environment on the robotic arm, then in static equilibrium the motors must provide joint torques in the opposite direction, that is, $\bm\tau_{\mathrm{motor}}=-\bm J^T\bm F_{\mathrm{ext}}$. Engineering calculations must first unify the force direction convention.
 
-> 🖼️ **Figure placeholder (Figure 4-4: End-effector load to joint torque)**: Draw JoyArm holding the same object in the extended and retracted poses; use the same downward external force arrow at the end effector, and represent the required motor torque at each joint with orange arcs of different lengths or shades, so as to visually compare the effect of pose and moment arm on the joint load.
+> 🖼️ **Figure placeholder (Figure 4-4: End-effector load to joint torque)**: Draw Zeroth Arm holding the same object in the extended and retracted poses; use the same downward external force arrow at the end effector, and represent the required motor torque at each joint with orange arcs of different lengths or shades, so as to visually compare the effect of pose and moment arm on the joint load.
 
 ### 4.3 Payload example with the planar 2R robotic arm
 
@@ -589,9 +589,9 @@ This inverse relationship has strict preconditions: the joint torques must be pr
 
 ---
 
-## 5 Chapter practice: JoyArm singularity analysis and end-effector payload estimation
+## 5 Chapter practice: Zeroth Arm singularity analysis and end-effector payload estimation
 
-Before starting the practice, it is recommended that you first run `joyarm_code/chapt/chapt4/chapt4_jacobian_demo.py` following the "Observe in the Demo" prompts in Sections 2–4, so as to connect the three groups of formulas—velocity mapping, singularity, and statics—to the same JoyArm model. The left side of the interface shows the real URDF/STL appearance through embedded MeshCat; if MeshCat initialization fails, it automatically falls back to the link view, and in a headless environment you can verify the numerical computation with `--headless --case all`.
+Before starting the practice, it is recommended that you first run `joyarm_code/chapt/chapt4/chapt4_jacobian_demo.py` following the "Observe in the Demo" prompts in Sections 2–4, so as to connect the three groups of formulas—velocity mapping, singularity, and statics—to the same Zeroth Arm model. The left side of the interface shows the real URDF/STL appearance through embedded MeshCat; if MeshCat initialization fails, it automatically falls back to the link view, and in a headless environment you can verify the numerical computation with `--headless --case all`.
 
 The practice in this chapter consists of two consecutive tasks: first implement a replaceable Jacobian solver module, then use that module to compute the joint load corresponding to the end-effector payload. The corresponding script is located at `joyarm_code/chapt/chapt4/chapt4_jacobian_exercise.py`; see the comments at the head of the script for usage.
 

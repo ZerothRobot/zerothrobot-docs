@@ -127,7 +127,7 @@ uv sync                    # 创建环境并安装全部依赖
 
 | 例程 | 运行条件 | 启动命令 | 说明 |
 |:---:|:---:|:---:|:---:|
-| 01 对象创建与信息打印 | 离线 | `uv run python quick_start/01_arm_create_and_print.py <型号>` | 调用函数 listArm() 列出全部可用型号，交互或命令行参数指定型号创建 JoyArm 对象，格式化打印关节、限位、特征位形与六域求解器等核心信息 |
+| 01 对象创建与信息打印 | 离线 | `uv run python quick_start/01_arm_create_and_print.py <型号>` | 调用函数 listArm() 列出全部可用型号，交互或命令行参数指定型号创建 Zeroth Arm 对象，格式化打印关节、限位、特征位形与六域求解器等核心信息 |
 | 02 硬件连接与状态读取 | 真机 | `uv run python quick_start/02_connect_and_read_state.py <型号>` | 连接并使能本体与末端电机总线，用两种读法对照读取关节状态、故障码与电机参数，全程不主动运动 |
 | 03 标零与参数设置 | 真机 | `uv run python quick_start/03_set_zero_and_params.py <型号>` | 连接后 get_error / check_error / clear_error 的 arm/end 双族查询与清错，set_zero_arm / end 标零、pos_kp 电机参数「读原值 → 写新值 → 读回核对」演示（均输入 yes 确认后执行、默认跳过） |
 | 04 直通硬件电机指令 | 真机 | `uv run python quick_start/04_direct_motor_command.py <型号>` | FSM 未运行时直通硬件电机：位置/速度/MIT 三模式指令（arm/end 双侧）、末端夹爪动作与 FSM 互斥说明 |
@@ -141,7 +141,7 @@ uv sync                    # 创建环境并安装全部依赖
 
 | 项目 | 说明 | 跳转链接 |
 |:---:|:---:|:---:|
-| 教程文档 | 本教程站点 | [joyin-dexhand.github.io/joyin_arm_tutorial](https://joyin-dexhand.github.io/joyin_arm_tutorial/) |
+| 教程文档 | 本教程站点 | [Zeroth Arm 机械臂教程](index.md) |
 | BOM 清单 | 机械臂三维模型与图纸 | *待补充* |
 | 控制代码 | 电机控制与例程源码 | *待补充* |
 | 电机文档 | 电机厂商官方文档及代码 | *待补充* |

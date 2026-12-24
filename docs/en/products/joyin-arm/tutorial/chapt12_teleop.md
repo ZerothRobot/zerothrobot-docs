@@ -13,7 +13,7 @@
   · Line 1: H1 chapter title (chapter number written as 'Chapter N'); line 3 must be a "> 📌 **Overview**: ..." blockquote summary
     (no heading level, a one-sentence summary of the whole chapter, bold keywords, the logical flow of each section, and the practice in the last section).
   · The body expands as ## → ### → ####, with no separator lines between top-level ## headings.
-  · 💡 Suggest adding a section "## 5 Chapter practice: combining teaching and teleoperation on JoyArm" to match the "end-of-chapter practice" convention of the whole tutorial, corresponding to the script joyarm_code/chapt/chapt12/chapt12_teleop_demo.py.
+  · 💡 Suggest adding a section "## 5 Chapter practice: combining teaching and teleoperation on Zeroth Arm" to match the "end-of-chapter practice" convention of the whole tutorial, corresponding to the script joyarm_code/chapt/chapt12/chapt12_teleop_demo.py.
 [Global writing conventions] (see AGENTS.md for details)
   · Concise, clear, and beginner-friendly; avoid leaps.
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
@@ -62,7 +62,7 @@
   · Closing > 📌: VR teleoperation is often combined with the motion-sensing devices of [Chapter 14](chapt14_ui.md) and the force feedback of [Chapter 9](chapt9_force.md) to form a closed loop.
 -->
 
-## 5 Chapter practice: combining teaching and teleoperation on JoyArm
+## 5 Chapter practice: combining teaching and teleoperation on Zeroth Arm
 
 <!-- ✍️ Key points for this section:
   · Goal: use scripts to implement the teaching/teleoperation methods of this chapter (e.g. same-arm teaching recording and playback). The corresponding script is located at `joyarm_code/chapt/chapt12/chapt12_teleop_demo.py`; see the comments at the top of the script for usage.

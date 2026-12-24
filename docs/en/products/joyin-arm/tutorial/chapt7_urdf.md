@@ -4,7 +4,7 @@
 
 Robotic arms can be used for handling, assembly, inspection, and tool operation. Different applications have different requirements for motion range, end-effector orientation, payload, and accuracy, but every design must solve two basic problems: whether the mechanical structure can meet the usage requirements, and how to hand the structural information to the computation and control programs.
 
-Starting from these shared problems, this chapter introduces the design methods and uses the JoyArm model to demonstrate the modeling and export workflow. The figure below shows the model viewer interface: by changing a joint angle, you can observe the motion of the corresponding link and the parts downstream of it.
+Starting from these shared problems, this chapter introduces the design methods and uses the Zeroth Arm model to demonstrate the modeling and export workflow. The figure below shows the model viewer interface: by changing a joint angle, you can observe the motion of the corresponding link and the parts downstream of it.
 
 ![Appearance of the robotic arm model and the joint control interface](../../../../assets/joyin-arm/tutorial/images/chapt7_urdf/URDF_all.png)
 
@@ -437,7 +437,7 @@ Also check the units: for example, $1\ \mathrm{kg\cdot mm^2}=10^{-6}\ \mathrm{kg
 During the operations in Section 5, you can check in the order "part grouping → material and mass → center-of-mass position → inertia reference frame and units". For the specific dynamics equations and how these properties enter the joint torque calculation, see [Chapter 8](chapt8_dyn.md).
 
 
-## 5 Chapter practice: export and validate the JoyArm URDF with SolidWorks
+## 5 Chapter practice: export and validate the Zeroth Arm URDF with SolidWorks
 
 This section puts the correspondence above into practice: first organize the assembly, then create axes, points, and coordinate frames, and finally hand them to the exporter. Save and check the result at the end of each stage.
 

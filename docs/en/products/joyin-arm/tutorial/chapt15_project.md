@@ -1,4 +1,4 @@
-# Chapter 15: JoyArm Integrated Project
+# Chapter 15: Zeroth Arm Integrated Project
 
 !!! note "Work in progress"
     Some sections or supporting materials are incomplete.
@@ -13,7 +13,7 @@
   · Line 1: H1 chapter title (chapter number written as 'Chapter N'); line 3 must be a "> 📌 **Overview**: ..." blockquote summary
     (no heading level, a one-sentence summary of the whole chapter, bold keywords, the logical flow of each section, and the practice in the last section).
   · The body expands as ## → ### → ####, with no separator lines between top-level ## headings.
-  · The last section is fixed as "## 5 Chapter practice: JoyArm comprehensive task deployment and commissioning", corresponding to the script joyarm_code/chapt/chapt15/chapt15_project_demo.py.
+  · The last section is fixed as "## 5 Chapter practice: Zeroth Arm comprehensive task deployment and commissioning", corresponding to the script joyarm_code/chapt/chapt15/chapt15_project_demo.py.
 [Global writing conventions] (see AGENTS.md for details)
   · Concise, clear, and beginner-friendly; avoid leaps.
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
@@ -60,7 +60,7 @@
   · ⚠️ Note: in the contact/force control stage, be sure to enable the force/velocity safety protection of [Chapter 11](chapt11_safety.md).
 -->
 
-## 5 Chapter practice: JoyArm comprehensive task deployment and commissioning
+## 5 Chapter practice: Zeroth Arm comprehensive task deployment and commissioning
 
 Complete the commissioning on a physical robot or in simulation.
 

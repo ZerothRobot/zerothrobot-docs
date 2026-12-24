@@ -127,7 +127,7 @@ The quick start example programs are located in `joyarm_code/quick_start/`; comm
 
 | Example | Requirements | Launch command | Description |
 |:---:|:---:|:---:|:---:|
-| 01 Object creation and information printing | Offline | `uv run python quick_start/01_arm_create_and_print.py <model>` | Calls listArm() to list all available models, creates a JoyArm object with a model specified interactively or via a command-line argument, and prints core information such as joints, limits, characteristic configurations, and the six-domain solvers in a formatted form |
+| 01 Object creation and information printing | Offline | `uv run python quick_start/01_arm_create_and_print.py <model>` | Calls listArm() to list all available models, creates a Zeroth Arm object with a model specified interactively or via a command-line argument, and prints core information such as joints, limits, characteristic configurations, and the six-domain solvers in a formatted form |
 | 02 Hardware connection and state reading | Physical robot | `uv run python quick_start/02_connect_and_read_state.py <model>` | Connects to and enables the body and end-effector motor buses, reads joint states, fault codes, and motor parameters with two read methods for comparison, and never commands motion |
 | 03 Zeroing and parameter settings | Physical robot | `uv run python quick_start/03_set_zero_and_params.py <model>` | After connecting, the arm/end families of get_error / check_error / clear_error for querying and clearing errors, set_zero_arm / end zeroing, and a pos_kp motor parameter "read original value → write new value → read back to verify" demo (each action runs only after you type yes to confirm and is skipped by default) |
 | 04 Direct hardware motor commands | Physical robot | `uv run python quick_start/04_direct_motor_command.py <model>` | Direct hardware motor access while the FSM is not running: position/velocity/MIT mode commands (on both the arm and end sides), end-effector gripper actions, and notes on mutual exclusion with the FSM |
@@ -141,7 +141,7 @@ The quick start example programs are located in `joyarm_code/quick_start/`; comm
 
 | Item | Description | Link |
 |:---:|:---:|:---:|
-| Tutorial documentation | This tutorial site | [joyin-dexhand.github.io/joyin_arm_tutorial](https://joyin-dexhand.github.io/joyin_arm_tutorial/) |
+| Tutorial documentation | This tutorial site | [Zeroth Arm tutorial](index.md) |
 | BOM list | Robotic arm 3D model and drawings | *To be added* |
 | Control code | Motor control and example source code | *To be added* |
 | Motor documentation | Official motor vendor documentation and code | *To be added* |

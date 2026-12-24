@@ -1,8 +1,8 @@
-# JoyArm robotic arm tutorial
+# Zeroth Arm tutorial
 
 Robotic arm rendering (To be added)
 
-JoyArm is a collaborative robotic arm learning tutorial built around a physical robot, organized into four parts, **Usage, Basics, Advanced, and Applications**: get it running first, then understand the principles, and finally complete an integrated practical task. Every topic comes with reproducible hands-on practice, so it suits readers who are starting from scratch and want to actually build a robotic arm that is easy to use.
+Zeroth Arm is a collaborative robotic arm learning tutorial built around a physical robot, organized into four parts, **Usage, Basics, Advanced, and Applications**: get it running first, then understand the principles, and finally complete an integrated practical task. Every topic comes with reproducible hands-on practice, so it suits readers who are starting from scratch and want to actually build a robotic arm that is easy to use.
 
 Demo animation or video (To be added)
 
@@ -18,7 +18,7 @@ Demo animation or video (To be added)
 
 ## Project guide
 
-This tutorial's documentation: [JoyArm robotic arm tutorial](https://joyin-dexhand.github.io/joyin_arm_tutorial/)
+This tutorial's documentation: [Zeroth Arm tutorial](index.md)
 
 CAD structural parts and the complete BOM: *To be added* (once ready, see [Usage: Quick start](quick_start.md))
 
@@ -134,7 +134,7 @@ Control code: *repository link*
       <td align="center"><a href="chapt14_ui">Chapter 14</a></td>
     </tr>
     <tr>
-      <td align="center">Chapter 15: JoyArm Integrated Project</td>
+      <td align="center">Chapter 15: Zeroth Arm Integrated Project</td>
       <td align="center">A full-stack integrated project covering perception/planning/control/interaction</td>
       <td align="center"><a href="chapt15_project">Chapter 15</a></td>
     </tr>

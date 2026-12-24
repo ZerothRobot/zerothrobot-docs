@@ -53,7 +53,7 @@ The analytic methods described below are responsible for generating multiple can
 
 ## 2 Analytic solution for the configuration with intersecting last three axes
 
-The mechanical structure of JoyArm has been confirmed to adopt the 6R configuration with **intersecting last three axes**, also called a spherical wrist. The axes of joints 4, 5, and 6 intersect at the wrist center $W$: rotation of the last three axes changes the end-effector orientation, but does not change the position of the wrist center. This structure satisfies the Pieper condition, so the complete inverse solution can be split into two subproblems, position and orientation.
+The mechanical structure of Zeroth Arm has been confirmed to adopt the 6R configuration with **intersecting last three axes**, also called a spherical wrist. The axes of joints 4, 5, and 6 intersect at the wrist center $W$: rotation of the last three axes changes the end-effector orientation, but does not change the position of the wrist center. This structure satisfies the Pieper condition, so the complete inverse solution can be split into two subproblems, position and orientation.
 
 This section first completes the mathematical derivation of the spherical wrist inverse solution, then explains how these formulas are written into `SphericalWristAnalyticIkineSolver`. Inside the solver, `solve_all()` assembles all solution branches, and `solve()` selects one solution in combination with the current joint angles.
 

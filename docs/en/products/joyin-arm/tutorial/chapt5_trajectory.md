@@ -3,7 +3,7 @@
 !!! note "Work in progress"
     Some sections or supporting materials are incomplete.
 
-> 📌 **Overview**: Implement automatic trajectory generation, for example, automatically generating a trajectory from a given end-effector pose. This chapter introduces joint-space planning and Cartesian-space planning, and puts both into practice on JoyArm.
+> 📌 **Overview**: Implement automatic trajectory generation, for example, automatically generating a trajectory from a given end-effector pose. This chapter introduces joint-space planning and Cartesian-space planning, and puts both into practice on Zeroth Arm.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)
 
@@ -13,7 +13,7 @@
   · Line 1: H1 chapter title (chapter number written as 'Chapter N'); line 3 must be a "> 📌 **Overview**: ..." blockquote summary
     (no heading level, a one-sentence summary of the whole chapter, bold keywords, the logical flow of each section, and the practice in the last section).
   · The body expands as ## → ### → ####, with no separator lines between top-level ## headings.
-  · The last section is fixed as "## 3 Chapter practice: JoyArm joint-space and Cartesian-space trajectory generation", corresponding to the script joyarm_code/chapt/chapt5/chapt5_trajectory_demo.py.
+  · The last section is fixed as "## 3 Chapter practice: Zeroth Arm joint-space and Cartesian-space trajectory generation", corresponding to the script joyarm_code/chapt/chapt5/chapt5_trajectory_demo.py.
 [Global writing conventions] (see AGENTS.md for details)
   · Concise, clear, and beginner-friendly; avoid leaps.
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
@@ -58,10 +58,10 @@
 
 Problems in Cartesian planning: unreachable points, excessive joint velocities at singularities, and multiple solutions (take the nearest when finite, optimize when infinite).
 
-## 3 Chapter practice: JoyArm joint-space and Cartesian-space trajectory generation
+## 3 Chapter practice: Zeroth Arm joint-space and Cartesian-space trajectory generation
 
 <!-- ✍️ Key points for this section:
-  · Goal: generate joint-space trajectories and Cartesian-space trajectories on JoyArm and compare them (visualize the end-effector path and the joint curves).
+  · Goal: generate joint-space trajectories and Cartesian-space trajectories on Zeroth Arm and compare them (visualize the end-effector path and the joint curves).
   · Suggested structure: give several waypoints → joint-space planning → Cartesian-space planning (straight line/circular arc) → visual comparison → discuss the effects of singularity/multiple solutions.
   · The main body is script practice; use the script reference sentence: "The corresponding script is located at `joyarm_code/chapt/chapt5/chapt5_trajectory_demo.py`; see the comments at the top of the script for usage."
   · You may add > 💡: real projects often mix "Cartesian planning + joint-space smooth transition" to combine intuitiveness and reliability.

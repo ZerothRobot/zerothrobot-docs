@@ -3,7 +3,7 @@
 !!! note "Work in progress"
     Some sections or supporting materials are incomplete.
 
-> 📌 **Overview**: This chapter introduces the unified architecture and identification scheme of JoyArm end effectors (including the magnetic quick-release type), and explains the principles and all common functions of each type of common end effector section by section (the end effector chapter in the usage part only covers operation; the principles are supplemented here).
+> 📌 **Overview**: This chapter introduces the unified architecture and identification scheme of Zeroth Arm end effectors (including the magnetic quick-release type), and explains the principles and all common functions of each type of common end effector section by section (the end effector chapter in the usage part only covers operation; the principles are supplemented here).
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)
 
@@ -21,7 +21,7 @@
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
   · Heading numbering: H2 uses Arabic numerals restarting from 1 in each chapter; H3 is "parent H2.index"; chapter numbers are written as 'Chapter N'.
   · Code: prefer the "script reference sentence": "The corresponding script is located at `joyarm_code/chapt/chapt13/chapt13_endeffector_demo.py`; see the comments at the top of the script for usage."
-  · Reusable core library joyarm_code/joyarm_core/: joyarm (end-effector operations go through JoyArm's *_end methods).
+  · Reusable core library joyarm_code/joyarm_core/: joyarm (end-effector operations go through Zeroth Arm's *_end methods).
   · Figures: place images in docs/assets/joyin-arm/tutorial/images/chapt13_endeffector/ (photos of each end effector + interface/identification sketches); if not ready, use ![Image placeholder: description]().
   · Callouts: > 💡 intuition/mnemonic  |  > 📌 important note/cross-chapter reference  |  > ⚠️ warning/caution.
   · Use relative links for cross-chapter references (e.g. operation in [usage part · end effectors](end.md), the comprehensive project in [Chapter 15](chapt15_project.md)).

@@ -4,4 +4,4 @@ Zeroth Arm documentation includes product information and robotic arm tutorials.
 
 ## Robotic arm tutorial
 
-[Enter the JoyArm robotic arm tutorial](tutorial/index.md)
+[Enter the Zeroth Arm tutorial](tutorial/index.md)

@@ -13,7 +13,7 @@
   · Line 1: H1 chapter title (chapter number written as 'Chapter N'); line 3 must be a "> 📌 **Overview**: ..." blockquote summary
     (no heading level, a one-sentence summary of the whole chapter, bold keywords, the logical flow of each section, and the practice in the last section).
   · The body expands as ## → ### → ####, with no separator lines between top-level ## headings.
-  · 💡 Suggest adding a section "## 5 Chapter practice: JoyArm force control (e.g. constant-force tracking on a contact surface)" to match the "end-of-chapter practice" convention of the whole tutorial, corresponding to the script joyarm_code/chapt/chapt9/chapt9_force_demo.py.
+  · 💡 Suggest adding a section "## 5 Chapter practice: Zeroth Arm force control (e.g. constant-force tracking on a contact surface)" to match the "end-of-chapter practice" convention of the whole tutorial, corresponding to the script joyarm_code/chapt/chapt9/chapt9_force_demo.py.
 [Global writing conventions] (see AGENTS.md for details)
   · Concise, clear, and beginner-friendly; avoid leaps.
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
@@ -69,9 +69,9 @@
 * With a force sensor
 * Without a force sensor
 
-## 5 Chapter practice: JoyArm force control
+## 5 Chapter practice: Zeroth Arm force control
 
 <!-- ✍️ Key points for this section:
-  · Goal: use scripts to run the force control methods of this chapter on JoyArm (e.g. constant-force tracking on a contact surface). The corresponding script is located at `joyarm_code/chapt/chapt9/chapt9_force_demo.py`; see the comments at the top of the script for usage.
+  · Goal: use scripts to run the force control methods of this chapter on Zeroth Arm (e.g. constant-force tracking on a contact surface). The corresponding script is located at `joyarm_code/chapt/chapt9/chapt9_force_demo.py`; see the comments at the top of the script for usage.
   · Suggested structure: problem and goal → script flow (force control outer loop + position/velocity inner loop) → run results (add ![Image placeholder: force control run result]()).
 -->

@@ -13,7 +13,7 @@
   · Line 1: H1 chapter title (chapter number written as 'Chapter N'); line 3 must be a "> 📌 **Overview**: ..." blockquote summary
     (no heading level, a one-sentence summary of the whole chapter, bold keywords, the logical flow of each section, and the practice in the last section).
   · The body expands as ## → ### → ####, with no separator lines between top-level ## headings.
-  · The last section is fixed as "## 4 Chapter practice: JoyArm control implementation based on dynamics", corresponding to the script joyarm_code/chapt/chapt8/chapt8_dyn_demo.py.
+  · The last section is fixed as "## 4 Chapter practice: Zeroth Arm control implementation based on dynamics", corresponding to the script joyarm_code/chapt/chapt8/chapt8_dyn_demo.py.
 [Global writing conventions] (see AGENTS.md for details)
   · Concise, clear, and beginner-friendly; avoid leaps.
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
@@ -63,10 +63,10 @@ Comparison of the computational efficiency of the Lagrange method and the Newton
   · Closing > 📌: this section is the basis of the force control (impedance/admittance) in [Chapter 9](chapt9_force.md).
 -->
 
-## 4 Chapter practice: JoyArm control implementation based on dynamics
+## 4 Chapter practice: Zeroth Arm control implementation based on dynamics
 
 <!-- ✍️ Key points for this section:
-  · Goal: implement dynamics feedforward/computed torque control on JoyArm and verify it (compare the tracking error with pure kinematic control).
+  · Goal: implement dynamics feedforward/computed torque control on Zeroth Arm and verify it (compare the tracking error with pure kinematic control).
   · Suggested structure: load the URDF dynamics parameters → implement CTC → compare the tracking error curves for the same trajectory → discuss.
   · The main body is script practice; use the script reference sentence: "The corresponding script is located at `joyarm_code/chapt/chapt8/chapt8_dyn_demo.py`; see the comments at the top of the script for usage."
   · You may add > 💡: dynamics control pays off most in high-speed/heavy-payload scenarios, while kinematic control is sufficient at low speed and light load.

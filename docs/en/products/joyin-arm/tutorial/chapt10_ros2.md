@@ -3,7 +3,7 @@
 !!! note "Work in progress"
     Some sections or supporting materials are incomplete.
 
-> 📌 **Overview**: This chapter introduces the core concepts and ecosystem of the ROS2 robot operating system: basic concepts and workspace structure, topic communication, service communication, common tools and the ecosystem, and the moveit2 integration, and puts its ROS2 structure and implementation into practice on JoyArm.
+> 📌 **Overview**: This chapter introduces the core concepts and ecosystem of the ROS2 robot operating system: basic concepts and workspace structure, topic communication, service communication, common tools and the ecosystem, and the moveit2 integration, and puts its ROS2 structure and implementation into practice on Zeroth Arm.
 
 <!-- ✍️ Writing guide (HTML comment, not rendered on the site; may be kept or deleted once the draft is complete)
 
@@ -13,7 +13,7 @@
   · Line 1: H1 chapter title (chapter number written as 'Chapter N'); line 3 must be a "> 📌 **Overview**: ..." blockquote summary
     (no heading level, a one-sentence summary of the whole chapter, bold keywords, the logical flow of each section, and the practice in the last section).
   · The body expands as ## → ### → ####, with no separator lines between top-level ## headings.
-  · The last section is fixed as "## 6 Chapter practice: JoyArm's ROS2 structure and implementation", corresponding to the script joyarm_code/chapt/chapt10/chapt10_ros2_demo.py.
+  · The last section is fixed as "## 6 Chapter practice: Zeroth Arm's ROS2 structure and implementation", corresponding to the script joyarm_code/chapt/chapt10/chapt10_ros2_demo.py.
 [Global writing conventions] (see AGENTS.md for details)
   · Concise, clear, and beginner-friendly; avoid leaps.
   · Center all tables with `:---:` (write it for every column); no need to confirm with the user.
@@ -39,7 +39,7 @@
 
 <!-- ✍️ Key points for this section:
   · Goal: explain the principle and usage of topic communication (pub/sub, asynchronous, many-to-many).
-  · Give minimal publisher/subscriber ```python``` examples; add a node relationship diagram (mermaid: JoyArm control node ↔ joint state topic).
+  · Give minimal publisher/subscriber ```python``` examples; add a node relationship diagram (mermaid: Zeroth Arm control node ↔ joint state topic).
   · Closing > 💡: topics are suitable for continuously broadcasting state quantities (joint angles, end-effector pose).
 -->
 
@@ -69,10 +69,10 @@ rviz, rqt, nav2, moveit2.
   · Reference joyarm_ros2_ws/src/joyarm_node (the joyarm_node package) (the wrapper) and the chapt scripts, using the script reference sentence.
 -->
 
-## 6 Chapter practice: JoyArm's ROS2 structure and implementation
+## 6 Chapter practice: Zeroth Arm's ROS2 structure and implementation
 
 <!-- ✍️ Key points for this section:
-  · Goal: build a minimal runnable ROS2 node on JoyArm (publishing joint states on a topic + receiving motion commands via a service/topic).
+  · Goal: build a minimal runnable ROS2 node on Zeroth Arm (publishing joint states on a topic + receiving motion commands via a service/topic).
   · Suggested structure: node structure diagram → launch commands (```shell```) → observe with rviz → send commands and execute → verify.
   · The main body is script practice; use the script reference sentence: "The corresponding script is located at `joyarm_code/chapt/chapt10/chapt10_ros2_demo.py`; see the comments at the top of the script for usage."
   · You may add > 💡: ROS2 is the integration base for the subsequent [application part](chapt11_safety.md) (monitoring/safety, comprehensive project).

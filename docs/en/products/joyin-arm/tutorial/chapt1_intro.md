@@ -41,7 +41,7 @@ Dividing robots by the industry and scenario they serve is the classification pe
 | Service robot | Serves people directly; emphasizes safety and interaction | Works alongside people; wide range of application scenarios | High safety and compliance requirements | ![Home robot vacuum](../../../../assets/joyin-arm/tutorial/images/chapt1_intro/class_service_roomba.jpg) |
 | Special-purpose robot | Works in dangerous/extreme environments in place of people | Replaces people in high-risk work | High cost, highly customized | ![Space exploration robot](../../../../assets/joyin-arm/tutorial/images/chapt1_intro/class_space_perseverance.jpg) |
 
-> 💡 Among these, "service robots" are further divided by service target into **personal/domestic** (such as robot vacuums and companion robots) and **professional service** (such as surgical robots and logistics delivery). The JoyArm robotic arm covered later in this tutorial can be used for both personal/domestic and professional service.
+> 💡 Among these, "service robots" are further divided by service target into **personal/domestic** (such as robot vacuums and companion robots) and **professional service** (such as surgical robots and logistics delivery). The Zeroth Arm covered later in this tutorial can be used for both personal/domestic and professional service.
 
 #### 1.2.2 By mode of locomotion
 
@@ -82,7 +82,7 @@ The **robotic arm (Robotic Arm / Manipulator)** is almost the "common denominato
 2. **Most complete theory, easy to get started**: The kinematics, dynamics, trajectory planning, and motion control involved in robotic arms are exactly the core skeleton of robotics as a whole. The system is the most mature and the textbooks are the most abundant, so beginners can progress steadily along a clear main line.
 3. **Prerequisite for other robots, enabling further progress**: The arms of humanoid robots and the legs of quadruped robots are essentially "robotic arms mounted on a movable base". Mastering the fixed robotic arm first and then extending to mobile and humanoid forms is the most natural path forward.
 
-> 🎯 This tutorial uses the **JoyArm robotic arm** as the physical robot for introductory robotic arm study — it lets you do something useful right away, connects to the main trunk of robotics theory, and lays a foundation for later study of more complex forms such as humanoid and quadruped robots.
+> 🎯 This tutorial uses the **Zeroth Arm** as the physical robot for introductory robotic arm study — it lets you do something useful right away, connects to the main trunk of robotics theory, and lays a foundation for later study of more complex forms such as humanoid and quadruped robots.
 
 
 ## 2 A quick primer on basic concepts
@@ -97,9 +97,9 @@ These terms describe "what a robotic arm looks like and how it can move"; they a
 
 #### 2.1.1 Basic composition: base, joint, link, end effector
 
-If you strip away the "outer shell" of a robotic arm, what remains is a kinematic chain strung together as **base → joint → link → joint → … → end effector**. The figure below shows the component composition of JoyArm:
+If you strip away the "outer shell" of a robotic arm, what remains is a kinematic chain strung together as **base → joint → link → joint → … → end effector**. The figure below shows the component composition of Zeroth Arm:
 
-*Illustration pending (composition of the JoyArm robotic arm)*
+*Illustration pending (composition of the Zeroth Arm)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
@@ -117,7 +117,7 @@ The number of repeated "joint—link" segments in a robotic arm often determines
 
 After understanding "what it looks like", you also need a set of key parameters that describe "what it can do and how far it can reach". These are the basic metrics for robotic arm selection and performance evaluation:
 
-*Illustration pending (JoyArm key parameters illustrated: degrees of freedom, reach, and workspace)*
+*Illustration pending (Zeroth Arm key parameters illustrated: degrees of freedom, reach, and workspace)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
@@ -132,7 +132,7 @@ After understanding "what it looks like", you also need a set of key parameters 
 
 For the robotic arm to move the end effector precisely to a point, there must first be a "common language" for describing position and orientation: the **reference coordinate frame** system. Robotic arms commonly use the following frames:
 
-*Illustration pending (JoyArm standard coordinate frame system)*
+*Illustration pending (Zeroth Arm standard coordinate frame system)*
 
 | Chinese | English | Intuitive explanation | Function |
 |:---:|:---:|:---:|:---:|
@@ -147,7 +147,7 @@ For the robotic arm to move the end effector precisely to a point, there must fi
 
 ### 2.2 Perception and actuation hardware
 
-These terms describe "what devices make the robotic arm move and what devices let it perceive the world". The table lists the hardware typically used by a robotic arm (light, small, desktop-class); the figure below shows the hardware used by JoyArm:
+These terms describe "what devices make the robotic arm move and what devices let it perceive the world". The table lists the hardware typically used by a robotic arm (light, small, desktop-class); the figure below shows the hardware used by Zeroth Arm:
 
 | Chinese | English | Intuitive explanation | Function | Photo |
 |:---:|:---:|:---:|:---:|:---:|
@@ -155,7 +155,7 @@ These terms describe "what devices make the robotic arm move and what devices le
 | 电机 | Motor | The "muscle" that converts electrical energy into mechanical rotation; it is the power source of the joint | Drives the joint to rotate; it is the final actuator of robotic arm motion | - |
 | 驱动器 | Driver / Amplifier | The "amplifier" that receives controller commands and outputs current precisely to the motor | Drives the motor according to the target position/speed/torque; it is the power bridge between the controller and the motor | - |
 | 编码器 | Encoder | The "angle ruler" mounted on the motor shaft that reads the current rotation position in real time | Feeds the actual joint angle back to the controller to form closed-loop control; it is the key to precise positioning | - |
-| 一体化关节 | Integrated Joint Module | A joint that packages the motor + reducer + encoder + driver into one unit | Highly integrated with clean cable routing; it is the standard unit of modern modular robotic arms (such as JoyArm) | - |
+| 一体化关节 | Integrated Joint Module | A joint that packages the motor + reducer + encoder + driver into one unit | Highly integrated with clean cable routing; it is the standard unit of modern modular robotic arms (such as Zeroth Arm) | - |
 | 关节力矩传感器 | Joint Torque Sensor | The "electronic wrist" mounted at the joint that measures the output torque | Feeds back the actual output force of the joint; used for force control and collision detection | - |
 | 六维力传感器 | 6-Axis Force/Torque Sensor | A sensor mounted at the wrist that measures three forces + three torques simultaneously | Senses the contact force between the end effector and the outside world; it is the core device for precision assembly and compliant control | - |
 | RGB 相机 | RGB Camera | An ordinary color camera that outputs 2D color images | Recognizes object color, texture, and contour; used for object detection and visual localization | - |
@@ -198,4 +198,4 @@ To answer "what software and hardware should be used to develop robotic arm prog
 | AI coding assistant | An intelligent coding assistant that helps you write, read, and modify code | Accelerates learning and troubleshooting, especially for beginners understanding unfamiliar APIs | Cursor, Copilot, Codex, Claude Code, ZCode, Kimi Code | Choose as needed |
 | Other tools | Auxiliary software for serial-port debugging, version management, simulation, etc. | Solves specific needs such as communication debugging, code backup, and offline simulation | Git, URDF Studio, Serial Studio, RViz, Gazebo, MATLAB/Simulink | [Git (version management)](https://git-scm.com/book/zh/v2/%E8%B5%B7%E6%AD%A5-%E5%AE%89%E8%A3%85-Git), [URDF Studio](https://urdf.d-robotics.cc/), etc.; choose as needed |
 
-> 📌 **Recommended minimal starting setup**: one JoyArm robotic arm + one laptop running **Ubuntu 24.04 LTS (jammy)** + **VS Code** + a **Python** environment managed by **uv** + a familiar **AI Agent tool**. You do not need to understand the other tools in depth; just enrich your tool stack gradually as you learn and practice.
+> 📌 **Recommended minimal starting setup**: one Zeroth Arm + one laptop running **Ubuntu 24.04 LTS (jammy)** + **VS Code** + a **Python** environment managed by **uv** + a familiar **AI Agent tool**. You do not need to understand the other tools in depth; just enrich your tool stack gradually as you learn and practice.

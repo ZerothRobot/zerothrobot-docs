@@ -1,6 +1,6 @@
 # Chapter 6: Motion Control
 
-> 📌 **Overview**: This chapter turns the kinematic relationships and reference trajectories obtained in the previous chapters into control commands that the robotic arm can execute. It first establishes the complete "target—planning—control—execution—feedback" chain, then introduces single-joint control, joint-space motion control, and Cartesian position and velocity control, and finally combines the JoyArm planner, controller, motion state machine, and communication backend to complete a joint motion practice.
+> 📌 **Overview**: This chapter turns the kinematic relationships and reference trajectories obtained in the previous chapters into control commands that the robotic arm can execute. It first establishes the complete "target—planning—control—execution—feedback" chain, then introduces single-joint control, joint-space motion control, and Cartesian position and velocity control, and finally combines the Zeroth Arm planner, controller, motion state machine, and communication backend to complete a joint motion practice.
 
 > 📖 **Chapter scope**: This chapter builds on the forward kinematics of [Chapter 2](chapt2_fkine.md), the inverse kinematics and continuous inverse solutions of [Chapter 3](chapt3_ikine.md), the Jacobian matrix of [Chapter 4](chapt4_jacobian.md), and the time-parameterized trajectories of [Chapter 5](chapt5_trajectory.md), and focuses on how these results enter the control chain without repeating their detailed derivation and implementation. Dynamic factors such as mass, inertia, and gravity are left to [Chapter 8](chapt8_dyn.md), the forces between the robotic arm and the environment are left to [Chapter 9](chapt9_force.md), and the complete task of drag teaching is left to [Chapter 12](chapt12_teleop.md).
 
@@ -336,11 +336,11 @@ The two approaches are not mutually exclusive. `MoveL` can be implemented throug
 
 Cartesian position and velocity control put the kinematic relationships learned earlier back into the complete control chain and establish the interface concepts for the subsequent teleoperation, visual servoing, and force control. The practice in this chapter chooses joint position control, which is the most basic and the easiest to verify safely.
 
-The above introduced general methods for robotic arm motion control; below, these methods are mapped onto the planner, controller, state machine, and communication backend of JoyArm.
+The above introduced general methods for robotic arm motion control; below, these methods are mapped onto the planner, controller, state machine, and communication backend of Zeroth Arm.
 
-## 6 Motion control mechanisms in JoyArm
+## 6 Motion control mechanisms in Zeroth Arm
 
-JoyArm separates targets, trajectories, control, state management, and hardware communication into different components, so that the same motion workflow can combine different planners, controllers, and robotic arm models.
+Zeroth Arm separates targets, trajectories, control, state management, and hardware communication into different components, so that the same motion workflow can combine different planners, controllers, and robotic arm models.
 
 ### 6.1 Main components
 
@@ -353,7 +353,7 @@ JoyArm separates targets, trajectories, control, state management, and hardware 
 
 These components correspond to the general control chain in Section 1 as follows:
 
-| General stage | JoyArm component | Main responsibility |
+| General stage | Zeroth Arm component | Main responsibility |
 |:---:|:---:|:---:|
 | Motion target | `TrajFrame`, target frame channel | Save and publish joint targets or Cartesian targets |
 | Trajectory planning | `TrajPlanner` | Generate the reference trajectory from the target and sample it by time |
@@ -375,7 +375,7 @@ TrajPlanner.sample()
               ↓
 Controller.step()
               ↓
-JoyArm public command interface
+Zeroth Arm public command interface
               ↓
 Backend
               ↓
@@ -386,7 +386,7 @@ Application code is responsible only for setting targets. The planning thread pe
 
 ### 6.3 Planner
 
-JoyArm currently provides two types of single-joint target planners:
+Zeroth Arm currently provides two types of single-joint target planners:
 
 - **Direct-pass planner**: provides the joint reference in the target frame directly to the controller.
 - **Cubic polynomial planner**: generates a smooth joint trajectory from the start point, the end point, and the arrival time.
@@ -431,11 +431,11 @@ The high-level interface handles target validation, waiting for in-position, and
 
 With the software components and their data flow clarified, the following verifies the complete chain consisting of target, planning, control, execution, and feedback through a joint motion experiment.
 
-## 7 Chapter practice: JoyArm joint motion control
+## 7 Chapter practice: Zeroth Arm joint motion control
 
-The practice in this chapter uses JoyArm's existing cubic joint trajectory planner, joint position controller, and MotionFSM to complete a small single-joint motion followed by a multi-joint `MoveJ`. The script records the target endpoint, actual joint positions, actual joint velocities, residual endpoint error, feedback frame age, and state machine state, and automatically generates a CSV file and joint curve plots.
+The practice in this chapter uses Zeroth Arm's existing cubic joint trajectory planner, joint position controller, and MotionFSM to complete a small single-joint motion followed by a multi-joint `MoveJ`. The script records the target endpoint, actual joint positions, actual joint velocities, residual endpoint error, feedback frame age, and state machine state, and automatically generates a CSV file and joint curve plots.
 
-The focus of the practice is to verify how "target—planning—control—execution—feedback" forms a complete operating chain in JoyArm.
+The focus of the practice is to verify how "target—planning—control—execution—feedback" forms a complete operating chain in Zeroth Arm.
 
 ### 7.1 Experiment tasks
 

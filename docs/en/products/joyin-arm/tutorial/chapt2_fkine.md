@@ -1,7 +1,7 @@
 # Chapter 2: Spatial Poses and Forward Position Kinematics
 
 > 📌 **Overview**: This chapter establishes the forward kinematics model of the robotic arm and solves for the spatial pose (3D position + 3D orientation) of the arm's end effector given each joint angle.
-> Before forward kinematics modeling, you must first know the mathematical representation of a pose—the pose matrix $^A_B\bm{T}$—along with common equivalent representations such as RPY, axis-angle, and quaternion, and the conversions between them; then use the modified DH method (MDH method) to assign frames to each link of the robotic arm and convert the real arm's structural relationships into a unified MDH parameter table, thereby obtaining the pose matrix$^{i-1}_i\bm{T}$ between adjacent link frames, and by chained multiplication obtain the arm's **position forward kinematics equation** (given each joint angle, find the end-effector pose); finally, encapsulate the forward kinematics solving algorithm and call it through JoyArm, randomly sample each joint angle with the Monte Carlo method, substitute the samples into the forward kinematics relation, and plot and analyze the end-effector workspace (the spatial range the arm's end effector can reach).
+> Before forward kinematics modeling, you must first know the mathematical representation of a pose—the pose matrix $^A_B\bm{T}$—along with common equivalent representations such as RPY, axis-angle, and quaternion, and the conversions between them; then use the modified DH method (MDH method) to assign frames to each link of the robotic arm and convert the real arm's structural relationships into a unified MDH parameter table, thereby obtaining the pose matrix$^{i-1}_i\bm{T}$ between adjacent link frames, and by chained multiplication obtain the arm's **position forward kinematics equation** (given each joint angle, find the end-effector pose); finally, encapsulate the forward kinematics solving algorithm and call it through Zeroth Arm, randomly sample each joint angle with the Monte Carlo method, substitute the samples into the forward kinematics relation, and plot and analyze the end-effector workspace (the spatial range the arm's end effector can reach).
 
 ## 1 Spatial pose and its matrix representation
 
@@ -350,7 +350,7 @@ The corresponding script is located at `joyarm_code/chapt/chapt2/chapt2_R_demo.p
 
 > 💡 We suggest first editing numbers by hand in one panel and predicting the computed results of the other three representations, then clicking "Start calculation" to check them.
 
-## 3 JoyArm link frame assignment and MDH parameters
+## 3 Zeroth Arm link frame assignment and MDH parameters
 
 This section uses the **modified D-H (Modified Denavit-Hartenberg, MDH) parameter method** to convert the arm's configuration relationships into an MDH parameter table: a coordinate frame is established for each link, and 4 parameters describe the pose relationship between adjacent link frames.
 
@@ -358,9 +358,9 @@ This section uses the **modified D-H (Modified Denavit-Hartenberg, MDH) paramete
 
 #### 3.1.1 Numbering of joints and links
 
-*Illustration pending (annotated photo of JoyArm joints and links)*
+*Illustration pending (annotated photo of Zeroth Arm joints and links)*
 
-Taking the JoyArm robotic arm above as an example: this arm is a **6 DOF serial revolute-joint robotic arm** (6R): 6 revolute joints; the rigid member between two adjacent joints is a link, and joint $i$ drives the link $i$ rigidly attached to it.
+Taking the Zeroth Arm above as an example: this arm is a **6 DOF serial revolute-joint robotic arm** (6R): 6 revolute joints; the rigid member between two adjacent joints is a link, and joint $i$ drives the link $i$ rigidly attached to it.
 
 #### 3.1.2 MDH frame assignment steps
 
@@ -380,11 +380,11 @@ Taking the JoyArm robotic arm above as an example: this arm is a **6 DOF serial 
 
 **Step 8**: The origin of the last link frame $\{n\}$ and the direction of $\hat{X}_n$ can be chosen arbitrarily, but usually the origin of link frame $\{n\}$ is made to coincide with the origin of link frame $\{n-1\}$, and the direction of $\hat{X}_n$ usually points toward the end-effector tool frame $\{e\}$.
 
-#### 3.1.3 JoyArm link frames
+#### 3.1.3 Zeroth Arm link frames
 
-Applying the frame assignment rules above to the JoyArm robotic arm yields the link frames, base frame, and tool frame shown in the figure below. The figure marks the $Z$ axis (joint rotation axis) and $X$ axis (common perpendicular) of each frame, which are the basis for deriving the MDH parameter table.
+Applying the frame assignment rules above to the Zeroth Arm yields the link frames, base frame, and tool frame shown in the figure below. The figure marks the $Z$ axis (joint rotation axis) and $X$ axis (common perpendicular) of each frame, which are the basis for deriving the MDH parameter table.
 
-*Illustration pending (annotated JoyArm link frames 1-6 (joint axes, link frames, end-effector frame, base frame))*
+*Illustration pending (annotated Zeroth Arm link frames 1-6 (joint axes, link frames, end-effector frame, base frame))*
 
 > 📌 Frame assignment results are **not unique** (there are several legal choices for the positive/negative direction of the $Z$ axis and for the direction of the $X$ axis), but the finally computed pose $^0_n\bm{T}$ or $^0_E \bm{T}$ should be unique.
 
@@ -405,7 +405,7 @@ The relative pose between adjacent link frames $\{i-1\}$ and $\{i\}$ is complete
 
 > 💡 **Mnemonic**: $\alpha_{i-1},a_{i-1}$ describe the **link geometry** (constants); $d_i, \theta_i$ describe the **joint motion**. For an all-revolute-joint robotic arm, **$\theta_i$ is the variable** and the other three parameters are constants.
 
-#### 3.2.2 JoyArm MDH parameter table
+#### 3.2.2 Zeroth Arm MDH parameter table
 
 | Index $i$ | $\alpha_{i-1}(rad)$ | $a_{i-1}(m)$ | $d_i(m)$ | $\theta_i(rad)$ | Range $(rad)$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -427,7 +427,7 @@ r_{31} & r_{32} & r_{33} & p_z \\
 \end{bmatrix}
 $$
 
-## 4 Solving JoyArm position forward kinematics
+## 4 Solving Zeroth Arm position forward kinematics
 
 Once the MDH parameter table is obtained, solving the arm's position forward kinematics (Forward Kinematics, FK) means: **write out the pose matrices between each pair of adjacent link frames, then multiply them in a chain from the base frame to the end-effector frame (or the tool frame)**.
 
@@ -454,7 +454,7 @@ $$
 
 In the equation above, $c\cdot=\cos(\cdot)$ and $s\cdot=\sin(\cdot)$.
 
-#### 4.1.2 JoyArm pose matrices of adjacent links
+#### 4.1.2 Zeroth Arm pose matrices of adjacent links
 
 Substituting the MDH parameter table row by row into the equation above gives:
 
@@ -565,11 +565,11 @@ For example, the URDF for the arm base, joint 1, and link 1 is as follows:
 </link>
 ```
 
-URDF describes the robot's geometric structure with a tree structure of "parent-child links + joint offsets"; it **does not depend on a specific D-H convention and is more general than the MDH method, staying closer to the structural design CAD**. The JoyArm URDF is exported from the CAD assembly based on the method in [Chapter 7](chapt7_urdf.md).
+URDF describes the robot's geometric structure with a tree structure of "parent-child links + joint offsets"; it **does not depend on a specific D-H convention and is more general than the MDH method, staying closer to the structural design CAD**. The Zeroth Arm URDF is exported from the CAD assembly based on the method in [Chapter 7](chapt7_urdf.md).
 
-The visualization of the JoyArm robotic arm URDF in [URDF Studio](https://urdf.d-robotics.cc/) (you can also preview it with a URDF visualization extension in VS Code) is as follows.
+The visualization of the Zeroth Arm URDF in [URDF Studio](https://urdf.d-robotics.cc/) (you can also preview it with a URDF visualization extension in VS Code) is as follows.
 
-*Illustration pending (JoyArm URDF visualized in URDF Studio)*
+*Illustration pending (Zeroth Arm URDF visualized in URDF Studio)*
 
 URDF is compatible with almost all mainstream simulators and robotics computation libraries; it can be imported into a simulator as a digital model for simulation, and can also be loaded into a robotics computation library for robot planning and control.
 
@@ -771,7 +771,7 @@ Workspace analysis provides direct guidance for the arm's **design, model select
 | Task feasibility | First determine whether the target point is inside the workspace, then solve inverse kinematics |
 | Performance evaluation | Workspace volume and shape are basic indicators of "motion capability" |
 
-#### 5.5.2 JoyArm workspace analysis
+#### 5.5.2 Zeroth Arm workspace analysis
 
 The following data come from one run with the script's default parameters: model `rebot_arm_b601_dm`, $N=10^6$ sets sampled uniformly at random within the hard limits (random seed 0), solver `pin_fkine_solver`.
 

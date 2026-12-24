@@ -19,7 +19,7 @@
   · 表格一律 `:---:` 居中（每列都写），无需向用户确认。
   · 标题编号：H2 阿拉伯数字每章从 1 重新编号；H3 为"父H2.序号"。
   · 代码：优先用"脚本引用句式"——「对应脚本位于 `joyarm_code/chapt/xxx.py`，使用说明见脚本头部注释。」
-  · 可复用核心库 joyarm_code/joyarm_core/：joyarm（JoyArm 类 + joyArm/listArm 创建入口）+ robotics 六域（fkine / ikine / jacobian / dynamics / trajectory / control）。
+  · 可复用核心库 joyarm_code/joyarm_core/：joyarm（机械臂类 + joyArm/listArm 创建入口）+ robotics 六域（fkine / ikine / jacobian / dynamics / trajectory / control）。
   · 图示：配图放 docs/assets/joyin-arm/tutorial/images/arm/，未就绪用 ![图片占位：描述]()。
   · callout：> 💡 直觉/口诀  ｜  > 📌 重要说明/跨章引用  ｜  > ⚠️ 警告/注意。
   · 未知数值用 *待补充*；跨章引用用相对链接 [第N章](chapterN_M.md)。
@@ -37,9 +37,9 @@
 
 ## 2 整臂硬件参数
 
-JoyArm 配套实机为 **reBot Arm B601** 系列六轴机械臂（基于开源项目 reBot-DevArm），专为桌面级具身智能应用设计，兼顾负载能力与灵活性。系列含 B601-DM 与 B601-RS 两个型号，主体构型一致，差异主要来自关节电机方案，主要参数对比如下：
+Zeroth Arm 配套实机为 **reBot Arm B601** 系列六轴机械臂（基于开源项目 reBot-DevArm），专为桌面级具身智能应用设计，兼顾负载能力与灵活性。系列含 B601-DM 与 B601-RS 两个型号，主体构型一致，差异主要来自关节电机方案，主要参数对比如下：
 
-JoyArm 机械臂整体外观图 + 坐标系标注图
+Zeroth Arm 机械臂整体外观图 + 坐标系标注图
 
 | 参数项 | reBot Arm B601-DM | reBot Arm B601-RS |
 |:---:|:---:|:---:|
@@ -60,7 +60,7 @@ JoyArm 机械臂整体外观图 + 坐标系标注图
   · 目标：让读者安全完成整臂上电与零位标定。
   · 主体用步骤流程表（步骤|具体操作|操作目的|操作演示图），格式参考 quick_start §6。
   · 配图：上电接线图、零位标定示意，放 docs/assets/joyin-arm/tutorial/images/arm/；未就绪用 ![图片占位：...]()。
-  · 引用 joyarm/joyarm.py（JoyArm 类的初始化/标定方法），用脚本引用句式。
+  · 引用 joyarm/joyarm.py（机械臂类的初始化/标定方法），用脚本引用句式。
 -->
 
 ## 4 整臂关节控制
@@ -87,11 +87,11 @@ JoyArm 机械臂整体外观图 + 坐标系标注图
 
 ### 6.1 MDH 参数
 
-JoyArm 六轴机械臂的改进 D-H（MDH）参数表用于正/逆运动学求解，详见[第二章](chapt2_fkine.md) 3.2 节。
+Zeroth Arm 六轴机械臂的改进 D-H（MDH）参数表用于正/逆运动学求解，详见[第二章](chapt2_fkine.md) 3.2 节。
 
 ### 6.2 动力学参数
 
-JoyArm 各连杆的质量、质心位置与惯量参数，用于动力学建模与控制（可由[第七章](chapt7_urdf.md)导出的 URDF 提取）：
+Zeroth Arm 各连杆的质量、质心位置与惯量参数，用于动力学建模与控制（可由[第七章](chapt7_urdf.md)导出的 URDF 提取）：
 
 | 连杆 i | 质量 mᵢ (kg) | 质心位置 (m) | 惯量张量 (kg·m²) |
 |:---:|:---:|:---:|:---:|

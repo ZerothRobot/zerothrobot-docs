@@ -19,7 +19,7 @@
   · All tables are centered with `:---:` (written for every column); no need to confirm with the user.
   · Heading numbering: H2 restarts from Arabic numeral 1 in each chapter; H3 is "parent H2.serial number".
   · Code: prefer the "script reference phrasing" — "The corresponding script is located at `joyarm_code/chapt/xxx.py`; see the comments at the head of the script for usage."
-  · Reusable core library joyarm_code/joyarm_core/: joyarm (JoyArm class + joyArm/listArm creation entry) + the six domains of robotics (fkine / ikine / jacobian / dynamics / trajectory / control).
+  · Reusable core library joyarm_code/joyarm_core/: joyarm (robot class + joyArm/listArm creation entry) + the six domains of robotics (fkine / ikine / jacobian / dynamics / trajectory / control).
   · Figures: place figures in docs/assets/joyin-arm/tutorial/images/arm/; if not ready, use ![Image placeholder: description]().
   · callout: > 💡 intuition/mnemonic  |  > 📌 important notes/cross-chapter references  |  > ⚠️ warning/note.
   · Use *To be added* for unknown values; use relative links for cross-chapter references: [Chapter N](chapterN_M.md).
@@ -37,9 +37,9 @@
 
 ## 2 Complete arm hardware parameters
 
-The physical robot supplied with JoyArm is the **reBot Arm B601** series six-axis robotic arm (based on the open-source project reBot-DevArm), designed for desktop-level embodied intelligence applications and balancing payload capacity with flexibility. The series includes two models, B601-DM and B601-RS, which share the same main configuration and differ mainly in their joint motor solution. The main parameters are compared below:
+The physical robot supplied with Zeroth Arm is the **reBot Arm B601** series six-axis robotic arm (based on the open-source project reBot-DevArm), designed for desktop-level embodied intelligence applications and balancing payload capacity with flexibility. The series includes two models, B601-DM and B601-RS, which share the same main configuration and differ mainly in their joint motor solution. The main parameters are compared below:
 
-JoyArm robotic arm overall appearance + coordinate frame annotation figures
+Zeroth Arm overall appearance + coordinate frame annotation figures
 
 | Parameter | reBot Arm B601-DM | reBot Arm B601-RS |
 |:---:|:---:|:---:|
@@ -60,7 +60,7 @@ For detailed parameters and operation of the motors and end effectors, see the [
   · Goal: let the reader safely complete power-on and zero-position calibration of the complete arm.
   · Use a step flow table as the main body (Step | Specific operation | Purpose | Demonstration image), following the format of quick_start §6.
   · Figures: power-on wiring diagram, zero-position calibration illustration, placed in docs/assets/joyin-arm/tutorial/images/arm/; if not ready, use ![Image placeholder: ...]().
-  · Reference joyarm/joyarm.py (initialization/calibration methods of the JoyArm class), using the script reference phrasing.
+  · Reference joyarm/joyarm.py (initialization/calibration methods of the robot class), using the script reference phrasing.
 -->
 
 ## 4 Complete arm joint control
@@ -87,11 +87,11 @@ This section summarizes the kinematic and dynamic parameters of the complete arm
 
 ### 6.1 MDH parameters
 
-The modified D-H (MDH) parameter table of the JoyArm six-axis robotic arm is used for forward/inverse kinematics solutions; see Section 3.2 of [Chapter 2](chapt2_fkine.md) for details.
+The modified D-H (MDH) parameter table of the Zeroth Arm six-axis robotic arm is used for forward/inverse kinematics solutions; see Section 3.2 of [Chapter 2](chapt2_fkine.md) for details.
 
 ### 6.2 Dynamics parameters
 
-The mass, center of mass position, and inertia parameters of each JoyArm link, used for dynamics modeling and control (they can be extracted from the URDF exported in [Chapter 7](chapt7_urdf.md)):
+The mass, center of mass position, and inertia parameters of each Zeroth Arm link, used for dynamics modeling and control (they can be extracted from the URDF exported in [Chapter 7](chapt7_urdf.md)):
 
 | Link i | Mass mᵢ (kg) | Center of mass position (m) | Inertia tensor (kg·m²) |
 |:---:|:---:|:---:|:---:|
