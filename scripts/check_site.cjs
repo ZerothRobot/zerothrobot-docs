@@ -69,8 +69,20 @@ async function navigation(page, prefix) {
     }
   }
   await page.click('header [data-md-component="palette"] label:visible');
-  await page.fill(".md-search__input", "M1_EDU");
-  await page.waitForSelector(".md-search-result__link");
+}
+
+async function checkSearch(page, prefix) {
+  const input = page.locator(".md-search__input");
+  await input.click();
+  await page.waitForFunction(() => {
+    const config = JSON.parse(document.querySelector("#__config").textContent);
+    return document.querySelector(".md-search-result__meta").textContent.trim() === config.translations["search.result.placeholder"];
+  });
+
+  // Material 在 keyup 时读取搜索词，直接填充文本可能不会触发查询。
+  await input.pressSequentially("M1_EDU");
+  // 高亮链接的 h 参数标识已完成的查询，避免读取输入中途的结果。
+  await page.locator('.md-search-result__link[href*="?h=m1_edu"]').first().waitFor();
   const links = await page.locator(".md-search-result__link").evaluateAll(items => items.map(a => a.href));
   assert.ok(links.some(url => url.startsWith(base + prefix + "products/m1_edu/")));
   assert.ok(links.every(url => url.startsWith(base + "en/") === Boolean(prefix)));
@@ -161,6 +173,7 @@ async function main() {
     for (const prefix of ["", "en/"]) {
       await checkGroups(page, prefix);
       await navigation(page, prefix);
+      await checkSearch(page, prefix);
       await rendering(page, prefix);
       await roborigo(page, prefix);
     }
