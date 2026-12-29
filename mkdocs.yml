@@ -151,7 +151,11 @@ nav:
           - 训练与回放: products/m1_edu/training.md
           - 策略准备与打包: products/m1_edu/policy.md
           - 真机部署: products/m1_edu/deployment.md
-      - Bridge: products/bridge/index.md
+      - Bridge: 
+          - 产品概览: products/bridge/index.md
+          - 电子说明书: products/bridge/manual.md
+          - 操作指南: products/bridge/operation.md
+          - 开发参考: products/bridge/development.md
       - Roborigo:
           - 产品概览: products/roborigo/index.md
           - 装配指南: products/roborigo/assembly/index.md
