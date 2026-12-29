@@ -12,7 +12,7 @@
 
 ### 获取 SDK 源码
 
-请前往 [OpenBridge-SDK-Hub](https://github.com/ZerothRobot/OpenBridge-SDK-Hub) 获取 SDK 源码。
+请前往 [OpenBridge SDK GitHub 仓库](https://github.com/ZerothRobot/OpenBridge-SDK-Hub) 获取 SDK 源码。
 
 ## 01　选择运行模式
 
